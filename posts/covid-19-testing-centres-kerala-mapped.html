@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COVID-19 Testing Centres of Kerala Mapped — OpenDataKerala</title>
+  <meta name="description"
+    content="OpenDataKerala geocoded and released an open dataset of 626 COVID-19 testing labs across Kerala—liberating DHS PDF listings into CSV, GeoJSON, Shapefile, and KML formats." />
+  <link rel="icon" type="image/png" href="../favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Montaga&family=Nanum+Pen+Script&family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+
+<body>
+  <div class="page page--article" id="top">
+    <header class="site-header">
+      <a class="logo" href="../index.html" aria-label="OpenDataKerala home">
+        <img src="../assets/logo-mark.svg" alt="" />
+        <img src="../assets/logo-wordmark.svg" alt="" />
+      </a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation" />
+      <label for="nav-toggle" class="nav-backdrop" aria-hidden="true"></label>
+
+      <nav class="nav" id="main-nav" aria-label="Main navigation">
+        <a href="../projects.html">Projects</a>
+        <a href="../events.html">Events</a>
+        <details class="soon">
+          <summary>Datasets <span class="soon__badge">Coming soon</span></summary>
+        </details>
+        <a href="../index.html#stories">News</a>
+        <a href="../blog.html" aria-current="page">Blogs</a>
+        <a class="pill pill--primary" href="../index.html#community">
+          Get Involved <img src="../assets/arrow-right.svg" alt="" />
+        </a>
+      </nav>
+
+      <label class="menu" for="nav-toggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+    </header>
+
+    <main class="article-page">
+      <article class="article">
+        <header class="article-heading">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Home</a>
+            <span aria-hidden="true">&rsaquo;</span>
+            <a href="../blog.html">Blog</a>
+            <span aria-hidden="true">&rsaquo;</span>
+            <span>COVID-19 Testing Centres of Kerala Mapped</span>
+          </nav>
+
+          <h1>COVID-19 Testing Centres of Kerala Mapped</h1>
+
+          <div class="author-meta article-meta">
+            <span class="author">
+              <img src="../assets/author-odk.svg" alt="Open Data Observer" width="25" height="25" />
+              <span>Open Data Observer</span>
+            </span>
+            <span class="dot" aria-hidden="true">&bull;</span>
+            <time>November 25, 2020</time>
+            <span class="dot" aria-hidden="true">&bull;</span>
+            <span>3 Minute Read</span>
+          </div>
+        </header>
+
+        <div class="article-body">
+          <figure>
+            <img src="../assets/blog-covid-labs.png" alt="Map of COVID-19 testing centres in Kerala visualized by Ark Arjun" />
+            <figcaption>Visualization of Kerala's 626 COVID-19 testing labs by Ark Arjun</figcaption>
+          </figure>
+
+          <p>Open Data Kerala released the state's <a href="https://github.com/opendatakerala/covid19-labs-kerala" target="_blank" rel="noopener">COVID-19 testing labs dataset</a> under an open license. Although the directory was published on the DHS Kerala website, it existed only as a non-machine-readable PDF list of labs.</p>
+
+          <p>Open Data Kerala volunteers geocoded all 626 testing labs in Kerala and classified them by government vs. private ownership and test type: 514 Antigen labs, 42 RT-PCR, 50 Truenat, 18 Xpert, and 2 CB NAAT labs. Government directly ran 26 labs while the rest were privately owned. Ernakulam district had the highest number of testing centres (94), and Idukki the fewest (14).</p>
+
+          <section>
+            <h2>Dataset Attributes &amp; Credits</h2>
+            <ul>
+              <li>Latitude and Longitude</li>
+              <li>Name &amp; Address</li>
+              <li>Test Type (Antigen / RT-PCR / Truenat / CB NAAT / Xpert)</li>
+              <li>District &amp; Type of Lab (Private / Government)</li>
+            </ul>
+            <p>Prepared by a team led by <a href="https://twitter.com/arkarjun" target="_blank" rel="noopener">Ark Arjun</a> and <a href="https://www.linkedin.com/in/pratikshagundecha/" target="_blank" rel="noopener">Pratiksha Gundecha</a> with machine-coding support from <a href="https://www.linkedin.com/in/sanjutha-indrajit-357b60132/" target="_blank" rel="noopener">Sanjutha Indrajith</a> and OpenDataKerala volunteers. Released in CSV, GeoJSON, ESRI Shapefile, and KML formats.</p>
+            <p><a href="https://github.com/opendatakerala/covid19-labs-kerala/releases/" target="_blank" rel="noopener">Download Dataset from GitHub Releases</a></p>
+          </section>
+
+          <div class="updated">
+            <span>Published: November 25, 2020</span>
+            <span class="dot" aria-hidden="true">&bull;</span>
+            <a href="../blog.html"><i class="ph ph-rss" aria-hidden="true"></i> All Community Posts</a>
+          </div>
+        </div>
+
+        <div class="article-extras">
+          <div class="tags" aria-label="Post tags">
+            <a href="../blog.html">#Covid19</a>
+            <a href="../blog.html">#LSGI</a>
+            <a href="../blog.html">#OSMKerala</a>
+          </div>
+          <a class="back-link" href="../blog.html">&larr; Back to all posts</a>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-top">
+          <div class="footer-intro">
+            <a class="pill pill--inverse" href="../index.html#community">
+              Get Involved <img src="../assets/arrow-right.svg" alt="" />
+            </a>
+            <p>
+              Open data is information that is freely available to everyone: to access, use, share, and build upon,
+              with no restrictions. It can be a map.
+            </p>
+            <div class="social-links" aria-label="Social media links">
+              <a href="https://facebook.com/opendatakerala" target="_blank" rel="noopener" aria-label="Facebook">
+                <i class="ph-fill ph-facebook-logo" aria-hidden="true"></i>
+              </a>
+              <a href="https://instagram.com/opendatakerala" target="_blank" rel="noopener" aria-label="Instagram">
+                <i class="ph-fill ph-instagram-logo" aria-hidden="true"></i>
+              </a>
+              <a href="https://twitter.com/opendatakerala" target="_blank" rel="noopener" aria-label="Twitter / X">
+                <i class="ph-fill ph-x-logo" aria-hidden="true"></i>
+              </a>
+              <a href="mailto:opendatakerala@gmail.com" aria-label="Email">
+                <i class="ph-fill ph-envelope-simple" aria-hidden="true"></i>
+              </a>
+              <a href="https://t.me/opendatakerala" target="_blank" rel="noopener" aria-label="Telegram">
+                <i class="ph-fill ph-telegram-logo" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="footer-links">
+            <div class="footer-links-col">
+              <a href="../index.html">Home</a>
+              <a href="../blog.html">Blogs</a>
+              <a href="../index.html#stories">News</a>
+              <a href="../index.html#community">Community</a>
+              <a href="https://github.com/opendatakerala" target="_blank" rel="noopener">Source Code</a>
+            </div>
+            <div class="footer-links-col">
+              <a href="../projects.html">Projects</a>
+              <a href="../events.html">Events</a>
+              <details class="soon">
+                <summary>Datasets <span class="soon__badge">Coming soon</span></summary>
+              </details>
+              <a href="../posts/odk-logo-release.html">Branding</a>
+              <a href="../index.html#community">Privacy Policy</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-brand">
+          <span class="logo" aria-label="OpenDataKerala">
+            <img src="../assets/logo-mark-light.svg" alt="" />
+            <img src="../assets/logo-wordmark-light.svg" alt="" />
+          </span>
+
+          <span class="copyright">
+            <i class="ph ph-copyright" aria-hidden="true"></i>
+            2026 Open Data Kerala · Content licensed under CC BY-SA 4.0
+          </span>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+
+</html>

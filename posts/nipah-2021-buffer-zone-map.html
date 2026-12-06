@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nipah 2021 Epicentre - 3 Kilometers Buffer Zone Map — OpenDataKerala</title>
+  <meta name="description"
+    content="How open ward boundary data on OpenStreetMap and QGIS enabled rapid creation of an actionable 3 km containment buffer zone map during the 2021 Kozhikode Nipah outbreak." />
+  <link rel="icon" type="image/png" href="../favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Montaga&family=Nanum+Pen+Script&family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+
+<body>
+  <div class="page page--article" id="top">
+    <header class="site-header">
+      <a class="logo" href="../index.html" aria-label="OpenDataKerala home">
+        <img src="../assets/logo-mark.svg" alt="" />
+        <img src="../assets/logo-wordmark.svg" alt="" />
+      </a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation" />
+      <label for="nav-toggle" class="nav-backdrop" aria-hidden="true"></label>
+
+      <nav class="nav" id="main-nav" aria-label="Main navigation">
+        <a href="../projects.html">Projects</a>
+        <a href="../events.html">Events</a>
+        <details class="soon">
+          <summary>Datasets <span class="soon__badge">Coming soon</span></summary>
+        </details>
+        <a href="../index.html#stories">News</a>
+        <a href="../blog.html" aria-current="page">Blogs</a>
+        <a class="pill pill--primary" href="../index.html#community">
+          Get Involved <img src="../assets/arrow-right.svg" alt="" />
+        </a>
+      </nav>
+
+      <label class="menu" for="nav-toggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+    </header>
+
+    <main class="article-page">
+      <article class="article">
+        <header class="article-heading">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Home</a>
+            <span aria-hidden="true">&rsaquo;</span>
+            <a href="../blog.html">Blog</a>
+            <span aria-hidden="true">&rsaquo;</span>
+            <span>Nipah 2021 Epicentre - 3 Kilometers Buffer Zone Map</span>
+          </nav>
+
+          <h1>Nipah 2021 Epicentre - 3 Kilometers Buffer Zone Map</h1>
+
+          <div class="author-meta article-meta">
+            <span class="author">
+              <img src="../assets/author-jaisen.jpg" alt="Jaisen Nedumpala" width="25" height="25" />
+              <span>Jaisen Nedumpala</span>
+            </span>
+            <span class="dot" aria-hidden="true">&bull;</span>
+            <time>September 7, 2021</time>
+            <span class="dot" aria-hidden="true">&bull;</span>
+            <span>5 Minute Read</span>
+          </div>
+        </header>
+
+        <div class="article-body">
+          <p><em>Blog post by <a href="https://wiki.openstreetmap.org/wiki/User:Jaisuvyas" target="_blank" rel="noopener">Jaisen Nedumpala</a></em></p>
+
+          <p>I too came to know about the <a href="https://en.wikipedia.org/wiki/2021_Nipah_virus_outbreak_in_Kerala" target="_blank" rel="noopener">Nipah epidemic 2021 outbreak</a> at Chathamangalam for the first time from the news media, like everyone else. I was on quarantine and medication at home, being a panchayat secretary without any official charges at the time after testing positive for COVID-19 along with my family.</p>
+
+          <p>I saw the first proceedings issued by the <a href="https://kozhikode.nic.in/collectorate/" target="_blank" rel="noopener">District Collector</a> in the local authority secretaries' WhatsApp group on 05/09/2021. The order declared containment zones in Chathamangalam Grama Panchayat and adjacent wards of Mukkam Municipality and Kodiyathur Grama Panchayat within a 3-kilometer proximity—but the exact ward boundaries where restrictions applied were not yet clearly delineated.</p>
+
+          <section>
+            <h2>Rapid mapping with QGIS and OpenStreetMap</h2>
+            <p>On the afternoon of 05/09/2021, Sri. Abdul Latheef, Panchayat Deputy Director, Kozhikode, called and asked whether I could prepare a map showing the wards falling within a 3-kilometer radius of the epicentre. Remembering the <a href="../posts/releasing-lsgi-kerala-map-data.html">panchayat boundaries</a> and the ward boundary data mapped by Heinz_V and OSM Kerala contributors on OpenStreetMap, I opened QGIS and used QuickOSM to pull ward data within 4 kilometers of the epicentre.</p>
+            <p>After marking the epicentre and generating a 3-kilometer buffer zone using Geoprocessing Tools, I composed the map and sent it along with a spreadsheet of affected wards to the Panchayat Deputy Director by evening.</p>
+          </section>
+
+          <figure>
+            <img src="../assets/blog-nipah-map.jpg" alt="Nipah outbreak 2021 Kozhikode 3 kilometers buffer zone map around the epicentre" />
+            <figcaption>Nipah outbreak 2021 Kozhikode — 3 kilometers buffer zone map around the epicentre by Jaisen Nedumpala (CC BY-SA 4.0, via Wikimedia Commons)</figcaption>
+          </figure>
+
+          <p>The next day on 06/09/2021, the District Collector issued revised proceedings that clearly specified the wards, enabling local bodies to plan coordinated containment actions immediately.</p>
+
+          <blockquote>
+            "Even if maps aren't the only solution for everything, the ability of maps is remarkable in bringing clarity to important administrative processes. Special thanks to Heinz and fellow OpenStreetMap contributors for tirelessly integrating the ward-level data of Kerala into OpenStreetMap."
+          </blockquote>
+
+          <section>
+            <h3>References</h3>
+            <ol>
+              <li><a href="https://archive.org/details/nipha-kozhikkode-dc-05-sep-2021" target="_blank" rel="noopener">Proceedings of District Collector dated 05/09/2021 (Internet Archive)</a></li>
+              <li><a href="https://archive.org/details/nipha-kozhikkode-dc-06-sep-2021" target="_blank" rel="noopener">Proceedings of District Collector dated 06/09/2021 (Internet Archive)</a></li>
+              <li><a href="https://commons.wikimedia.org/wiki/File:Nipah_outbreak_2021_Kozhikode_-_3_kilometers_buffer_zone_map_around_the_epicentre.pdf" target="_blank" rel="noopener">Buffer Zone Map on Wikimedia Commons</a></li>
+            </ol>
+          </section>
+
+          <div class="updated">
+            <span>Published: September 7, 2021</span>
+            <span class="dot" aria-hidden="true">&bull;</span>
+            <a href="../blog.html"><i class="ph ph-rss" aria-hidden="true"></i> All Community Posts</a>
+          </div>
+        </div>
+
+        <div class="article-extras">
+          <div class="tags" aria-label="Post tags">
+            <a href="../blog.html">#Nipah</a>
+            <a href="../blog.html">#OSMKerala</a>
+            <a href="../blog.html">#OpenStreetMap</a>
+          </div>
+          <a class="back-link" href="../blog.html">&larr; Back to all posts</a>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-top">
+          <div class="footer-intro">
+            <a class="pill pill--inverse" href="../index.html#community">
+              Get Involved <img src="../assets/arrow-right.svg" alt="" />
+            </a>
+            <p>
+              Open data is information that is freely available to everyone: to access, use, share, and build upon,
+              with no restrictions. It can be a map.
+            </p>
+            <div class="social-links" aria-label="Social media links">
+              <a href="https://facebook.com/opendatakerala" target="_blank" rel="noopener" aria-label="Facebook">
+                <i class="ph-fill ph-facebook-logo" aria-hidden="true"></i>
+              </a>
+              <a href="https://instagram.com/opendatakerala" target="_blank" rel="noopener" aria-label="Instagram">
+                <i class="ph-fill ph-instagram-logo" aria-hidden="true"></i>
+              </a>
+              <a href="https://twitter.com/opendatakerala" target="_blank" rel="noopener" aria-label="Twitter / X">
+                <i class="ph-fill ph-x-logo" aria-hidden="true"></i>
+              </a>
+              <a href="mailto:opendatakerala@gmail.com" aria-label="Email">
+                <i class="ph-fill ph-envelope-simple" aria-hidden="true"></i>
+              </a>
+              <a href="https://t.me/opendatakerala" target="_blank" rel="noopener" aria-label="Telegram">
+                <i class="ph-fill ph-telegram-logo" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="footer-links">
+            <div class="footer-links-col">
+              <a href="../index.html">Home</a>
+              <a href="../blog.html">Blogs</a>
+              <a href="../index.html#stories">News</a>
+              <a href="../index.html#community">Community</a>
+              <a href="https://github.com/opendatakerala" target="_blank" rel="noopener">Source Code</a>
+            </div>
+            <div class="footer-links-col">
+              <a href="../projects.html">Projects</a>
+              <a href="../events.html">Events</a>
+              <details class="soon">
+                <summary>Datasets <span class="soon__badge">Coming soon</span></summary>
+              </details>
+              <a href="../posts/odk-logo-release.html">Branding</a>
+              <a href="../index.html#community">Privacy Policy</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-brand">
+          <span class="logo" aria-label="OpenDataKerala">
+            <img src="../assets/logo-mark-light.svg" alt="" />
+            <img src="../assets/logo-wordmark-light.svg" alt="" />
+          </span>
+
+          <span class="copyright">
+            <i class="ph ph-copyright" aria-hidden="true"></i>
+            2026 Open Data Kerala · Content licensed under CC BY-SA 4.0
+          </span>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+
+</html>

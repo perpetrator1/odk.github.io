@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenDataKerala — Kerala’s data back in the hands of its people</title>
+  <meta name="description"
+    content="Community-driven initiative dedicated to creating, curating, and sharing open data to drive social and environmental change in Kerala." />
+  <link rel="icon" type="image/png" href="favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Montaga&family=Nanum+Pen+Script&family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="page page--home" id="top">
+    <header class="site-header">
+      <a class="logo" href="index.html" aria-label="OpenDataKerala home">
+        <img src="assets/logo-mark.svg" alt="" />
+        <img src="assets/logo-wordmark.svg" alt="" />
+      </a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation" />
+      <label for="nav-toggle" class="nav-backdrop" aria-hidden="true"></label>
+
+      <nav class="nav" id="main-nav" aria-label="Main navigation">
+        <a href="projects.html">Projects</a>
+        <a href="events.html">Events</a>
+        <details class="soon">
+          <summary>Datasets <span class="soon__badge">Coming soon</span></summary>
+        </details>
+        <a href="index.html#stories">News</a>
+        <a href="blog.html">Blogs</a>
+        <a class="pill pill--primary" href="index.html#community">
+          Get Involved <img src="assets/arrow-right.svg" alt="" />
+        </a>
+      </nav>
+
+      <label class="menu" for="nav-toggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <h1>Kerala’s data back in the hands of <span>its people</span></h1>
+          <p>
+            Community-driven initiative dedicated to creating, curating, and sharing open data to
+            drive social and environmental change in Kerala.
+          </p>
+        </div>
+
+        <div class="hero-cards" aria-label="Examples of open data in action">
+          <article class="hero-card hero-card--maps" tabindex="0">
+            <img class="hero-card__bg" src="assets/card-maps-pattern.svg" alt="" />
+            <h2 class="hero-card__title">Maps &amp;<br />Geodata</h2>
+            <img class="hero-card__art" src="assets/card-maps-bird.svg" alt="" />
+          </article>
+
+          <article class="hero-card hero-card--biodiversity" tabindex="0">
+            <h2 class="hero-card__title">Biodiversity &amp;<br />Environment</h2>
+            <img class="hero-card__art" src="assets/card-biodiversity.svg" alt="" />
+          </article>
+
+          <article class="hero-card hero-card--humanitarian" tabindex="0">
+            <img class="hero-card__art" src="assets/card-humanitarian.svg" alt="" />
+            <h2 class="hero-card__title">Humanitarian<br /><span>Efforts</span></h2>
+          </article>
+
+          <article class="hero-card hero-card--governance" tabindex="0">
+            <h2 class="hero-card__title">Governance<br />&amp; Election</h2>
+            <div class="hero-card__art-wrap">
+              <img class="hero-card__art" src="assets/card-governance.svg" alt="" />
+            </div>
+          </article>
+
+          <p class="hero-note hero-note--maps">More accurate Maps</p>
+          <p class="hero-note hero-note--biodiversity">Habitat protection</p>
+          <p class="hero-note hero-note--humanitarian">Quicker response</p>
+          <p class="hero-note hero-note--governance">Greater transparency</p>
+        </div>
+      </section>
+
+      <section class="section open-data" id="datasets">
+        <div class="section-head section-head--center">
+          <span class="eyebrow">OPEN DATA</span>
+          <h2>Data that anyone can use and the community that makes it happen</h2>
+        </div>
+
+        <p class="open-data__lead">
+          Open data is information that anyone can <em>access</em>, <em>use</em>, <em>modify</em>
+          and <em>share</em> – for any purpose, free of charge.
+        </p>
+
+        <div class="principles">
+          <article class="principle">
+            <div class="principle__top">
+              <img src="assets/icon-accessible.svg" alt="" />
+              <span>01</span>
+            </div>
+            <div>
+              <h3>Freely accessible</h3>
+              <p>Anyone can download, explore, or analyse it without any accounts.</p>
+            </div>
+          </article>
+
+          <article class="principle">
+            <div class="principle__top">
+              <img src="assets/icon-licensed.svg" alt="" />
+              <span>02</span>
+            </div>
+            <div>
+              <h3>Openly licensed</h3>
+              <p>Released under open licences so it can be legally reused and shared.</p>
+            </div>
+          </article>
+
+          <article class="principle">
+            <div class="principle__top">
+              <img src="assets/icon-machine-readable.svg" alt="" />
+              <span>03</span>
+            </div>
+            <div>
+              <h3>Machine readable</h3>
+              <p>Structured in open, standard formats like CSV, JSON, and GeoJSON for easy reuse.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="news">
+        <div class="section-head section-head--split">
+          <div>
+            <span class="eyebrow eyebrow--muted">LATEST</span>
+            <h2>What’s happening</h2>
+          </div>
+          <a href="blog.html">View All</a>
+        </div>
+
+        <div class="latest-grid">
+          <article class="event-card">
+            <span class="eyebrow">UPCOMING EVENT</span>
+            <div class="media media--square">
+              <img src="assets/event-wck2026.jpg" alt="Kerala Sahitya Akademi Hall in Thrissur, venue of WikiConference Kerala 2026" loading="lazy" />
+            </div>
+            <div class="event-meta">
+              <span><i class="ph ph-calendar-blank" aria-hidden="true"></i> 19 Dec 2026</span>
+              <span><i class="ph ph-map-pin" aria-hidden="true"></i> Kerala Sahitya Akademi, Thrissur</span>
+            </div>
+            <h3>WikiConference Kerala 2026</h3>
+            <p>
+              Fourth edition of WikiConference Kerala supporting the Wikimedia ecosystem in Kerala
+              and the Malayalam language, focusing on Folklore alongside the 24th birthday celebration
+              of Malayalam Wikipedia.
+            </p>
+            <a class="pill pill--primary" href="events.html#wck-2026">
+              Read More <img src="assets/arrow-right.svg" alt="" />
+            </a>
+          </article>
+
+          <section class="announcements" aria-label="Announcements">
+            <span class="eyebrow">ANNOUNCEMENTS</span>
+            <div class="announcements-list">
+              <a class="update" href="events.html#sotm-2026">
+                <div class="media media--square">
+                  <img src="assets/event-sotm2026.jpg" alt="State of the Map Kerala 2026 group photo" loading="lazy" />
+                </div>
+                <span class="update-body">
+                  <small>EVENT</small>
+                  <strong>State of the Map Kerala 2026</strong>
+                  <em>14–15 Nov 2026 · MG University, Kottayam</em>
+                </span>
+              </a>
+
+              <a class="update" href="projects.html#theyyam-register">
+                <div class="media media--square">
+                  <img src="assets/project-theyyam.jpg" alt="Theyyam ritual performance in North Malabar" loading="lazy" />
+                </div>
+                <span class="update-body">
+                  <small>PROJECT</small>
+                  <strong>Theyyam Register &amp; Calendar</strong>
+                  <em>Updated 3 Nov 2026</em>
+                </span>
+              </a>
+
+              <a class="update" href="projects.html#vidyarambham">
+                <div class="media media--square">
+                  <img src="assets/project-vidyarambham.jpg" alt="Digital Vidyarambham bilingual portal" loading="lazy" />
+                </div>
+                <span class="update-body">
+                  <small>PROJECT</small>
+                  <strong>Digital Vidyarambham</strong>
+                  <em>Updated 22 Oct 2026</em>
+                </span>
+              </a>
+
+              <a class="update" href="posts/sruthi-chandran-debian-project-leader.html">
+                <div class="media media--square">
+                  <img src="assets/blog-sruthi-dpl.jpg" alt="Sruthi Chandran speaking at DebConf19" loading="lazy" />
+                </div>
+                <span class="update-body">
+                  <small>BLOG</small>
+                  <strong>Sruthi Chandran elected as the Debian Project Leader</strong>
+                  <em>Posted on 21 Apr 2026</em>
+                </span>
+              </a>
+
+              <a class="update" href="posts/kerala-legislative-assembly-election-2026.html">
+                <div class="media media--square">
+                  <img src="assets/project-kla2026.jpg" alt="Kerala Legislative Assembly Election 2026 Portal" loading="lazy" />
+                </div>
+                <span class="update-body">
+                  <small>BLOG</small>
+                  <strong>Kerala Legislative Assembly Election 2026</strong>
+                  <em>Posted on 3 Apr 2026</em>
+                </span>
+              </a>
+
+              <a class="update" href="events.html#odd-2026">
+                <div class="media media--square">
+                  <img src="assets/event-odd2026.jpg" alt="Open Data Days 2026 workshop at University of Calicut" loading="lazy" />
+                </div>
+                <span class="update-body">
+                  <small>EVENT</small>
+                  <strong>Open Data Days 2026 — Open Data for Journalism</strong>
+                  <em>16–17 Mar 2026 · University of Calicut</em>
+                </span>
+              </a>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="community" id="community">
+        <div class="section-head section-head--center">
+          <span class="eyebrow">ABOUT US</span>
+          <h2>Who we are and what we do</h2>
+          <p>
+            Open Data Kerala is a community initiative spearheaded by the Sahya Digital Conservation
+            Foundation—collaborating with OpenStreetMap Kerala, Wikimedians of Kerala User Group,
+            Swathanthra Malayalam Computing, CODD-Keralam, Geominds, Kerala Biodiversity Monitoring
+            Network, and CitizenScience Kerala—united by a shared belief: that
+            <span>public data should serve the public.</span>
+          </p>
+        </div>
+
+        <div class="story-wrap" id="stories" aria-label="OpenDataKerala in the News">
+          <div class="story-track">
+            <article class="story">
+              <span class="tag"><i class="ph ph-newspaper" aria-hidden="true"></i> The Hindu · Apr 2026</span>
+              <h3>Kerala Assembly Election 2026: Online collective launches portal on Assembly polls</h3>
+              <img src="assets/news-kla-assembly.jpg" alt="Kerala Legislative Assembly complex illuminated at night" loading="lazy" />
+              <a class="pill pill--dark" href="https://www.thehindu.com/elections/kerala-assembly/kerala-assembly-election-2026-online-collective-launches-portal-on-assembly-polls/article70830991.ece" target="_blank" rel="noopener">
+                Read News <img src="assets/arrow-right.svg" alt="" />
+              </a>
+            </article>
+
+            <article class="story">
+              <span class="tag"><i class="ph ph-article" aria-hidden="true"></i> Kerala Technology · Apr 2026</span>
+              <h3>Open data cuts through Kerala election noise</h3>
+              <img src="assets/project-kla2026.jpg" alt="OpenDataKerala Kerala Legislative Assembly Election 2026 data portal" loading="lazy" />
+              <a class="pill pill--dark" href="https://keralatechnology.com/blog/open-data-cuts-through-kerala-election-noise" target="_blank" rel="noopener">
+                Read News <img src="assets/arrow-right.svg" alt="" />
+              </a>
+            </article>
+
+            <article class="story">
+              <span class="tag"><i class="ph ph-newspaper" aria-hidden="true"></i> The Hindu · Mar 2026</span>
+              <h3>Website to track interventions made by MLAs in Kerala Assembly launched</h3>
+              <img src="assets/news-mlatrack.jpg" alt="Kerala Legislative Assembly chamber interior" loading="lazy" />
+              <a class="pill pill--dark" href="https://www.thehindu.com/elections/kerala-assembly/website-to-track-interventions-made-by-mlas-in-kerala-assembly-launched/article70787779.ece" target="_blank" rel="noopener">
+                Read News <img src="assets/arrow-right.svg" alt="" />
+              </a>
+            </article>
+
+            <article class="story">
+              <span class="tag"><i class="ph ph-newspaper" aria-hidden="true"></i> Asianet News · Dec 2025</span>
+              <h3>കേരളത്തിന്‍റെ മാറിയ രാഷ്ട്രീയ ഭൂപടം; സ്വതന്ത്ര ഗവേഷകരുടെ തദ്ദേശ തെരഞ്ഞെടുപ്പ് വിവരശേഖരണം</h3>
+              <img src="assets/project-lsg2025.png" alt="LSG Elections 2025 interactive local body political map of Kerala" loading="lazy" />
+              <a class="pill pill--dark" href="https://www.asianetnews.com/kerala-news/kerala-political-map-change-after-local-body-election-data-collection-articleshow-0qqvpqq" target="_blank" rel="noopener">
+                Read News <img src="assets/arrow-right.svg" alt="" />
+              </a>
+            </article>
+
+            <article class="story">
+              <span class="tag"><i class="ph ph-newspaper" aria-hidden="true"></i> The New Indian Express · Aug 2024</span>
+              <h3>Kerala: Open street mapping to ensure speedy relief for landslide victims</h3>
+              <img src="assets/news-wayanad-relief.jpg" alt="OpenStreetMap Kerala volunteers working on mapping in Wayanad" loading="lazy" />
+              <a class="pill pill--dark" href="https://www.newindianexpress.com/states/kerala/2024/Aug/03/kerala-open-street-mapping-to-ensure-speedy-relief-for-landslide-victims" target="_blank" rel="noopener">
+                Read News <img src="assets/arrow-right.svg" alt="" />
+              </a>
+            </article>
+
+            <article class="story">
+              <span class="tag"><i class="ph ph-newspaper" aria-hidden="true"></i> The New Indian Express · Nov 2021</span>
+              <h3>Kerala at your fingertips: Elaborative maps of Kerala’s local bodies are now available!</h3>
+              <img src="assets/news-kochi-backwaters.jpg" alt="Backwaters and river network in Kerala" loading="lazy" />
+              <a class="pill pill--dark" href="https://www.newindianexpress.com/cities/kochi/2021/Nov/04/kerala-at-your-fingertips-elaborative-maps-of-keralas-local-bodies-are-now-available-2379379.html" target="_blank" rel="noopener">
+                Read News <img src="assets/arrow-right.svg" alt="" />
+              </a>
+            </article>
+
+            <article class="story">
+              <span class="tag"><i class="ph ph-newspaper" aria-hidden="true"></i> The Hindu · Nov 2021</span>
+              <h3>Now, you can download data map of local bodies in Kerala</h3>
+              <img src="assets/news-kerala-landscape.jpg" alt="Kerala backwaters landscape" loading="lazy" />
+              <a class="pill pill--dark" href="https://www.thehindu.com/news/national/kerala/now-you-can-download-data-map-of-local-bodies-in-kerala/article37297429.ece" target="_blank" rel="noopener">
+                Read News <img src="assets/arrow-right.svg" alt="" />
+              </a>
+            </article>
+
+            <article class="story">
+              <span class="tag"><i class="ph ph-newspaper" aria-hidden="true"></i> The Hindu · Jun 2021</span>
+              <h3>Collaborative mapping of local body wards of Kerala under way</h3>
+              <img src="assets/news-wards-mapathon.jpg" alt="Pudussery Panchayat ward mapping session with OpenDataKerala and OSM Kerala" loading="lazy" />
+              <a class="pill pill--dark" href="https://www.thehindu.com/news/national/kerala/collaborative-mapping-of-local-body-wards-of-kerala-under-way/article34695550.ece" target="_blank" rel="noopener">
+                Read News <img src="assets/arrow-right.svg" alt="" />
+              </a>
+            </article>
+
+            <article class="story">
+              <span class="tag"><i class="ph ph-newspaper" aria-hidden="true"></i> The Times of India · Nov 2020</span>
+              <h3>Open data maps of Kerala local bodies created</h3>
+              <img src="assets/project-mapkerala.jpg" alt="OpenStreetMap and OpenDataKerala volunteers collaborating on local body maps" loading="lazy" />
+              <a class="pill pill--dark" href="https://timesofindia.indiatimes.com/city/kochi/open-data-maps-of-local-bodies-created/articleshow/78974570.cms" target="_blank" rel="noopener">
+                Read News <img src="assets/arrow-right.svg" alt="" />
+              </a>
+            </article>
+          </div>
+        </div>
+
+        <p class="mission">
+          Our mission is to collect, curate, and freely publish data about Kerala—its geography,
+          governance, ecology, and culture—so that this knowledge empowers every community that
+          calls this state home.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-top">
+          <div class="footer-intro">
+            <a class="pill pill--inverse" href="index.html#community">
+              Get Involved <img src="assets/arrow-right.svg" alt="" />
+            </a>
+            <p>
+              Open data is information that is freely available to everyone: to access, use, share, and build upon,
+              with no restrictions. It can be a map.
+            </p>
+            <div class="social-links" aria-label="Social media links">
+              <a href="https://facebook.com/opendatakerala" target="_blank" rel="noopener" aria-label="Facebook">
+                <i class="ph-fill ph-facebook-logo" aria-hidden="true"></i>
+              </a>
+              <a href="https://instagram.com/opendatakerala" target="_blank" rel="noopener" aria-label="Instagram">
+                <i class="ph-fill ph-instagram-logo" aria-hidden="true"></i>
+              </a>
+              <a href="https://twitter.com/opendatakerala" target="_blank" rel="noopener" aria-label="Twitter / X">
+                <i class="ph-fill ph-x-logo" aria-hidden="true"></i>
+              </a>
+              <a href="mailto:opendatakerala@gmail.com" aria-label="Email">
+                <i class="ph-fill ph-envelope-simple" aria-hidden="true"></i>
+              </a>
+              <a href="https://t.me/opendatakerala" target="_blank" rel="noopener" aria-label="Telegram">
+                <i class="ph-fill ph-telegram-logo" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="footer-links">
+            <div class="footer-links-col">
+              <a href="index.html">Home</a>
+              <a href="blog.html">Blogs</a>
+              <a href="index.html#stories">News</a>
+              <a href="index.html#community">Community</a>
+              <a href="https://github.com/opendatakerala" target="_blank" rel="noopener">Source Code</a>
+            </div>
+            <div class="footer-links-col">
+              <a href="projects.html">Projects</a>
+              <a href="events.html">Events</a>
+              <details class="soon">
+                <summary>Datasets <span class="soon__badge">Coming soon</span></summary>
+              </details>
+              <a href="posts/odk-logo-release.html">Branding</a>
+              <a href="index.html#community">Privacy Policy</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-brand">
+          <span class="logo" aria-label="OpenDataKerala">
+            <img src="assets/logo-mark-light.svg" alt="" />
+            <img src="assets/logo-wordmark-light.svg" alt="" />
+          </span>
+
+          <span class="copyright">
+            <i class="ph ph-copyright" aria-hidden="true"></i>
+            2026 Open Data Kerala · Content licensed under CC BY-SA 4.0
+          </span>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+
+</html>

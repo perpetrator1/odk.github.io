@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenDataKerala — Projects</title>
+  <meta name="description"
+    content="Open mapping initiatives, civic portals, election dashboards, and cultural open data projects from OpenDataKerala." />
+  <link rel="icon" type="image/png" href="favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Montaga&family=Nanum+Pen+Script&family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="page" id="top">
+    <header class="site-header">
+      <a class="logo" href="index.html" aria-label="OpenDataKerala home">
+        <img src="assets/logo-mark.svg" alt="" />
+        <img src="assets/logo-wordmark.svg" alt="" />
+      </a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation" />
+      <label for="nav-toggle" class="nav-backdrop" aria-hidden="true"></label>
+
+      <nav class="nav" id="main-nav" aria-label="Main navigation">
+        <a href="projects.html" aria-current="page">Projects</a>
+        <a href="events.html">Events</a>
+        <details class="soon">
+          <summary>Datasets <span class="soon__badge">Coming soon</span></summary>
+        </details>
+        <a href="index.html#stories">News</a>
+        <a href="blog.html">Blogs</a>
+        <a class="pill pill--primary" href="index.html#community">
+          Get Involved <img src="assets/arrow-right.svg" alt="" />
+        </a>
+      </nav>
+
+      <label class="menu" for="nav-toggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+    </header>
+
+    <main class="listing-main">
+      <section class="listing-hero">
+        <span class="eyebrow eyebrow--muted">PROJECTS</span>
+        <div class="listing-title">
+          <h1>Our Projects</h1>
+        </div>
+        <p>Open mapping portals, election informatics tools, cultural inventories, and civic datasets built by the OpenDataKerala community.</p>
+        <div class="listing-controls" data-listing="projects">
+          <div class="listing-search" role="search">
+            <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
+            <input type="search" class="listing-search__input" placeholder="Search projects…" aria-label="Search projects" autocomplete="off" />
+            <button type="button" class="listing-search__clear" aria-label="Clear search" hidden>
+              <i class="ph ph-x" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="listing-search__filter" aria-label="Filter projects" aria-expanded="false" aria-controls="listing-filters">
+              <i class="ph ph-funnel" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div class="listing-filters" id="listing-filters" hidden></div>
+        </div>
+      </section>
+
+      <section class="section projects-section" aria-labelledby="latest-project-heading">
+        <h2 class="eyebrow" id="latest-project-heading">LATEST PROJECT</h2>
+
+        <article class="project-featured" id="kla-2026">
+          <div class="project-details">
+            <h3><a href="https://opendatakerala.org/KLA2026/" target="_blank" rel="noopener">Kerala Legislative Assembly Election 2026</a></h3>
+            <p>Community-driven data portal exploring the 2026 Kerala Legislative Assembly Election—integrating structured candidate registries, voter demographics, interactive constituency maps, and historical election trends from 2011, 2016, and 2021.</p>
+            <div class="tags" aria-label="Project tags">
+              <a href="projects.html?tag=%23Election">#Election</a>
+              <a href="projects.html?tag=%23Governance">#Governance</a>
+              <a href="projects.html?tag=%23OpenData">#OpenData</a>
+            </div>
+            <div class="actions">
+              <a class="pill pill--primary" href="https://opendatakerala.org/KLA2026/" target="_blank" rel="noopener">
+                Visit Page <img src="assets/arrow-right.svg" alt="" />
+              </a>
+              <a class="pill pill--dark" href="posts/kerala-legislative-assembly-election-2026.html">Read Blog</a>
+            </div>
+          </div>
+
+          <a class="media" href="https://opendatakerala.org/KLA2026/" target="_blank" rel="noopener" aria-label="Kerala Legislative Assembly Election 2026">
+            <img src="assets/project-kla2026.jpg" alt="Kerala Legislative Assembly Election 2026 Portal preview" />
+          </a>
+        </article>
+      </section>
+
+      <section class="section projects-section" aria-labelledby="archive-projects-heading">
+        <h2 class="eyebrow eyebrow--muted" id="archive-projects-heading">ALL PROJECTS</h2>
+
+        <div class="projects-grid">
+          <article class="project-card" id="mla-track">
+            <a class="media" href="https://mlatrack.com/" target="_blank" rel="noopener" aria-label="MLA Track">
+              <img src="assets/news-mlatrack.jpg" alt="Kerala Legislative Assembly chamber" loading="lazy" />
+            </a>
+            <div class="project-details">
+              <h3><a href="https://mlatrack.com/" target="_blank" rel="noopener">MLA Track</a></h3>
+              <p>Independent parliamentary informatics platform built by Atyeti Research, Sahya Digital Conservation Foundation, and the OpenDataKerala community to track Assembly questions, debates, attendance, and LAC ADS projects of Kerala MLAs.</p>
+              <div class="tags" aria-label="Project tags">
+                <a href="projects.html?tag=%23Governance">#Governance</a>
+                <a href="projects.html?tag=%23Parliamentary">#Parliamentary</a>
+                <a href="projects.html?tag=%23CivicTech">#CivicTech</a>
+              </div>
+              <div class="actions">
+                <a class="pill pill--primary" href="https://mlatrack.com/" target="_blank" rel="noopener">
+                  Visit Page <img src="assets/arrow-right.svg" alt="" />
+                </a>
+                <a class="pill pill--dark" href="https://mlatrack.com/about/" target="_blank" rel="noopener">About Project</a>
+              </div>
+            </div>
+          </article>
+          <article class="project-card" id="theyyam-register">
+            <a class="media" href="https://opendatakerala.org/theyyam/" target="_blank" rel="noopener" aria-label="Theyyam Register &amp; Calendar">
+              <img src="assets/project-theyyam.jpg" alt="Traditional Theyyam ritual performance in North Malabar" loading="lazy" />
+            </a>
+            <div class="project-details">
+              <h3><a href="https://opendatakerala.org/theyyam/" target="_blank" rel="noopener">Theyyam Register &amp; Calendar</a></h3>
+              <p>Open cultural inventory and event calendar mapping Theyyam, the intangible cultural heritage and socio-religious ritual of North Malabar, connecting deity forms and kavus with Wikidata records.</p>
+              <div class="tags" aria-label="Project tags">
+                <a href="projects.html?tag=%23Heritage">#Heritage</a>
+                <a href="projects.html?tag=%23Wikidata">#Wikidata</a>
+                <a href="projects.html?tag=%23Culture">#Culture</a>
+              </div>
+              <div class="actions">
+                <a class="pill pill--primary" href="https://opendatakerala.org/theyyam/" target="_blank" rel="noopener">
+                  Visit Page <img src="assets/arrow-right.svg" alt="" />
+                </a>
+                <a class="pill pill--dark" href="https://github.com/opendatakerala/theyyam-register" target="_blank" rel="noopener">Dataset Repo</a>
+              </div>
+            </div>
+          </article>
+          <article class="project-card" id="vidyarambham">
+            <a class="media" href="https://opendatakerala.org/vidyarambham/" target="_blank" rel="noopener" aria-label="Digital Vidyarambham">
+              <img src="assets/project-vidyarambham.jpg" alt="Digital Vidyarambham Malayalam portal banner" loading="lazy" />
+            </a>
+            <div class="project-details">
+              <h3><a href="https://opendatakerala.org/vidyarambham/" target="_blank" rel="noopener">Digital Vidyarambham</a></h3>
+              <p>Bilingual Malayalam and English web portal where children can digitally trace traditional initiation letters, vowels, and consonants on a tray of rice or sand and generate a downloadable certificate.</p>
+              <div class="tags" aria-label="Project tags">
+                <a href="projects.html?tag=%23Malayalam">#Malayalam</a>
+                <a href="projects.html?tag=%23Education">#Education</a>
+                <a href="projects.html?tag=%23Culture">#Culture</a>
+              </div>
+              <div class="actions">
+                <a class="pill pill--primary" href="https://opendatakerala.org/vidyarambham/" target="_blank" rel="noopener">
+                  Visit Page <img src="assets/arrow-right.svg" alt="" />
+                </a>
+                <a class="pill pill--dark" href="https://github.com/opendatakerala/vidyarambham" target="_blank" rel="noopener">GitHub</a>
+              </div>
+            </div>
+          </article>
+          <article class="project-card" id="gazette-explorer">
+            <a class="media" href="https://github.com/opendatakerala/gazette-explorer" target="_blank" rel="noopener" aria-label="Kerala Gazette Knowledge Base">
+              <img src="assets/project-gazette.jpg" alt="Kerala Government Secretariat building in Thiruvananthapuram" loading="lazy" />
+            </a>
+            <div class="project-details">
+              <h3><a href="https://github.com/opendatakerala/gazette-explorer" target="_blank" rel="noopener">Kerala Gazette Knowledge Base</a></h3>
+              <p>Open data engineering initiative aimed at parsing, indexing, and turning official Kerala Government Gazette notifications into searchable, structured, and machine-readable records.</p>
+              <div class="tags" aria-label="Project tags">
+                <a href="projects.html?tag=%23Governance">#Governance</a>
+                <a href="projects.html?tag=%23Gazette">#Gazette</a>
+                <a href="projects.html?tag=%23OpenData">#OpenData</a>
+              </div>
+              <div class="actions">
+                <a class="pill pill--primary" href="https://github.com/opendatakerala/gazette-explorer" target="_blank" rel="noopener">
+                  GitHub <img src="assets/arrow-right.svg" alt="" />
+                </a>
+              </div>
+            </div>
+          </article>
+          <article class="project-card" id="lsg-2025">
+            <a class="media" href="https://opendatakerala.org/LSG2025/" target="_blank" rel="noopener" aria-label="LSG Elections 2025">
+              <img src="assets/project-lsg2025.png" alt="Kerala Local Self Government Elections 2025 interactive map" loading="lazy" />
+            </a>
+            <div class="project-details">
+              <h3><a href="https://opendatakerala.org/LSG2025/" target="_blank" rel="noopener">LSG Elections 2025</a></h3>
+              <p>Interactive open election dashboard and GIS map visualizing Kerala Local Self Government (LSG) Election 2025 results across 941 Grama Panchayats, 86 Municipalities, and 6 Corporations.</p>
+              <div class="tags" aria-label="Project tags">
+                <a href="projects.html?tag=%23Election">#Election</a>
+                <a href="projects.html?tag=%23LSGI">#LSGI</a>
+                <a href="projects.html?tag=%23Governance">#Governance</a>
+              </div>
+              <div class="actions">
+                <a class="pill pill--primary" href="https://opendatakerala.org/LSG2025/" target="_blank" rel="noopener">
+                  Visit Page <img src="assets/arrow-right.svg" alt="" />
+                </a>
+                <a class="pill pill--dark" href="https://github.com/opendatakerala/LSG2025" target="_blank" rel="noopener">GitHub</a>
+              </div>
+            </div>
+          </article>
+          <article class="project-card" id="sarvavijnanakosam">
+            <a class="media" href="https://opendatakerala.org/sarvavijnanakosam/" target="_blank" rel="noopener" aria-label="Sarvavijnanakosam">
+              <img src="assets/project-sarva.jpg" alt="State Central Library building in Thiruvananthapuram" loading="lazy" />
+            </a>
+            <div class="project-details">
+              <h3><a href="https://opendatakerala.org/sarvavijnanakosam/" target="_blank" rel="noopener">Sarvavijnanakosam</a></h3>
+              <p>Open title index and static mobile-friendly mirror of Sarvavijnanakosam, published by the State Institute of Encyclopaedic Publications under the Department of Cultural Affairs, Government of Kerala.</p>
+              <div class="tags" aria-label="Project tags">
+                <a href="projects.html?tag=%23Malayalam">#Malayalam</a>
+                <a href="projects.html?tag=%23Encyclopaedia">#Encyclopaedia</a>
+                <a href="projects.html?tag=%23OpenKnowledge">#OpenKnowledge</a>
+              </div>
+              <div class="actions">
+                <a class="pill pill--primary" href="https://opendatakerala.org/sarvavijnanakosam/" target="_blank" rel="noopener">
+                  Visit Page <img src="assets/arrow-right.svg" alt="" />
+                </a>
+                <a class="pill pill--dark" href="https://github.com/opendatakerala/sarvavijnanakosam" target="_blank" rel="noopener">GitHub</a>
+              </div>
+            </div>
+          </article>
+          <article class="project-card" id="map-kerala">
+            <a class="media" href="https://map.opendatakerala.org" target="_blank" rel="noopener" aria-label="Map Kerala">
+              <img src="assets/project-mapkerala.jpg" alt="OpenStreetMap and OpenDataKerala contributors discussing Map Kerala" loading="lazy" />
+            </a>
+            <div class="project-details">
+              <h3><a href="https://map.opendatakerala.org" target="_blank" rel="noopener">Map Kerala</a></h3>
+              <p>LSG-level open geospatial portal built on OpenStreetMap and Wikidata, offering downloadable maps and structured local body data across Kerala.</p>
+              <div class="tags" aria-label="Project tags">
+                <a href="projects.html?tag=%23OpenStreetMap">#OpenStreetMap</a>
+                <a href="projects.html?tag=%23Geospatial">#Geospatial</a>
+                <a href="projects.html?tag=%23LSGI">#LSGI</a>
+              </div>
+              <div class="actions">
+                <a class="pill pill--primary" href="https://map.opendatakerala.org" target="_blank" rel="noopener">
+                  Visit Page <img src="assets/arrow-right.svg" alt="" />
+                </a>
+                <a class="pill pill--dark" href="posts/map-kerala-launched.html">Read Blog</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <nav class="pagination" aria-label="Pagination">
+        <a href="projects.html" aria-current="page">1</a>
+        <a href="projects-2.html">2</a>
+        <a href="projects-2.html">Next</a>
+      </nav>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-top">
+          <div class="footer-intro">
+            <a class="pill pill--inverse" href="index.html#community">
+              Get Involved <img src="assets/arrow-right.svg" alt="" />
+            </a>
+            <p>
+              Open data is information that is freely available to everyone: to access, use, share, and build upon,
+              with no restrictions. It can be a map.
+            </p>
+            <div class="social-links" aria-label="Social media links">
+              <a href="https://facebook.com/opendatakerala" target="_blank" rel="noopener" aria-label="Facebook">
+                <i class="ph-fill ph-facebook-logo" aria-hidden="true"></i>
+              </a>
+              <a href="https://instagram.com/opendatakerala" target="_blank" rel="noopener" aria-label="Instagram">
+                <i class="ph-fill ph-instagram-logo" aria-hidden="true"></i>
+              </a>
+              <a href="https://twitter.com/opendatakerala" target="_blank" rel="noopener" aria-label="Twitter / X">
+                <i class="ph-fill ph-x-logo" aria-hidden="true"></i>
+              </a>
+              <a href="mailto:opendatakerala@gmail.com" aria-label="Email">
+                <i class="ph-fill ph-envelope-simple" aria-hidden="true"></i>
+              </a>
+              <a href="https://t.me/opendatakerala" target="_blank" rel="noopener" aria-label="Telegram">
+                <i class="ph-fill ph-telegram-logo" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="footer-links">
+            <div class="footer-links-col">
+              <a href="index.html">Home</a>
+              <a href="blog.html">Blogs</a>
+              <a href="index.html#stories">News</a>
+              <a href="index.html#community">Community</a>
+              <a href="https://github.com/opendatakerala" target="_blank" rel="noopener">Source Code</a>
+            </div>
+            <div class="footer-links-col">
+              <a href="projects.html">Projects</a>
+              <a href="events.html">Events</a>
+              <details class="soon">
+                <summary>Datasets <span class="soon__badge">Coming soon</span></summary>
+              </details>
+              <a href="posts/odk-logo-release.html">Branding</a>
+              <a href="index.html#community">Privacy Policy</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-brand">
+          <span class="logo" aria-label="OpenDataKerala">
+            <img src="assets/logo-mark-light.svg" alt="" />
+            <img src="assets/logo-wordmark-light.svg" alt="" />
+          </span>
+
+          <span class="copyright">
+            <i class="ph ph-copyright" aria-hidden="true"></i>
+            2026 Open Data Kerala · Content licensed under CC BY-SA 4.0
+          </span>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script src="listing.js" defer></script>
+</body>
+
+</html>
