@@ -1,0 +1,16 @@
+<article class="post-row">
+  <div class="post-meta">
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+    {{ partial "author-badge.html" (dict "page" . "lazy" true) }}
+  </div>
+  <div class="post-content">
+    {{- with .Params.image }}
+    <a class="media" href="{{ $.RelPermalink }}" aria-label="Read {{ $.Title }}">
+      <img src="{{ . | relURL }}" alt="{{ $.Params.imageAlt | default $.Title }}" loading="lazy" />
+    </a>
+    {{- end }}
+    <a class="post-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+    <p>{{ .Description }}</p>
+    <a class="read-link" href="{{ .RelPermalink }}">Read more &rarr;</a>
+  </div>
+</article>

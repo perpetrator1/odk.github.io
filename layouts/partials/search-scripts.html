@@ -1,102 +1,31 @@
 {{- $sec := .section -}}
 {{- $activeTag := .activeTag | default "" -}}
-{{- $out := slice -}}
+{{- $queries := slice -}}
+{{- $split := cond (eq $sec "events") (partialCached "events-split.html" .) false -}}
 
-{{- if eq $sec "events" -}}
-  {{- $split := partialCached "events-split.html" . -}}
-  {{- range .items -}}
-    {{- $linkInfo := partial "item-link.html" . -}}
+<template id="search-pool">
+{{- range .items -}}
+  {{- if eq $sec "events" -}}
     {{- $dates := partial "event-dates.html" . -}}
-    {{- $actions := slice -}}
-    {{- range .Params.actions -}}
-      {{- $actions = $actions | append (dict
-        "label" .label
-        "url" (partial "resolve-url.html" .url)
-        "variant" (.variant | default "primary")
-        "ext" (or .external (strings.HasPrefix .url "http://") (strings.HasPrefix .url "https://"))
-      ) -}}
-    {{- end -}}
     {{- $status := cond (in $split.upcoming .) "upcoming" "previous" -}}
-    {{- $searchParts := slice .Title .Params.description .Params.location $dates.dateText (.Date.Format "2006") (.Date.Format "Jan") $status -}}
-    {{- range .Params.types -}}{{- $searchParts = $searchParts | append . -}}{{- end -}}
-    {{- $img := "" -}}
-    {{- with .Params.image -}}{{- $img = . | relURL -}}{{- end -}}
-    {{- $out = $out | append (dict
-      "id" $linkInfo.id
-      "month" (.Date.Format "Jan" | upper)
-      "day" (.Date.Format "02")
-      "year" (.Date.Format "2006")
-      "poster" (.Params.poster | default false)
-      "url" $linkInfo.url
-      "ext" $linkInfo.external
-      "img" $img
-      "imgAlt" (.Params.imageAlt | default .Title)
-      "title" .Title
-      "dateText" $dates.dateText
-      "location" .Params.location
-      "description" .Params.description
-      "actions" $actions
-      "q" (delimit $searchParts " ")
-    ) -}}
-  {{- end -}}
-
-{{- else if eq $sec "projects" -}}
-  {{- range .items -}}
-    {{- $linkInfo := partial "item-link.html" . -}}
-    {{- $actions := slice -}}
-    {{- range .Params.actions -}}
-      {{- $actions = $actions | append (dict
-        "label" .label
-        "url" (partial "resolve-url.html" .url)
-        "variant" (.variant | default "primary")
-        "ext" (or .external (strings.HasPrefix .url "http://") (strings.HasPrefix .url "https://"))
-      ) -}}
-    {{- end -}}
-    {{- $tags := slice -}}
-    {{- $searchParts := slice .Title (.Params.description | default .Description) -}}
-    {{- range (.Params.tags | default slice) -}}
-      {{- $isAct := eq . $activeTag -}}
-      {{- $url := cond $isAct ("projects/" | relURL) (printf "projects/tag/%s/" (strings.TrimPrefix "#" . | urlize) | relURL) -}}
-      {{- $tags = $tags | append (dict "label" . "url" $url "active" $isAct) -}}
-      {{- $searchParts = $searchParts | append . -}}
-    {{- end -}}
-    {{- $img := "" -}}
-    {{- with .Params.image -}}{{- $img = . | relURL -}}{{- end -}}
-    {{- $out = $out | append (dict
-      "id" $linkInfo.id
-      "url" $linkInfo.url
-      "ext" $linkInfo.external
-      "img" $img
-      "imgAlt" (.Params.imageAlt | default .Title)
-      "title" .Title
-      "description" (.Params.description | default .Description)
-      "tags" $tags
-      "actions" $actions
-      "q" (delimit $searchParts " ")
-    ) -}}
-  {{- end -}}
-
-{{- else if eq $sec "blogs" -}}
-  {{- range .items -}}
+    {{- $parts := slice .Title .Params.description .Params.location $dates.dateText (.Date.Format "2006") (.Date.Format "Jan") $status -}}
+    {{- range .Params.types -}}{{- $parts = $parts | append . -}}{{- end -}}
+    {{- $queries = $queries | append (delimit $parts " ") -}}
+    {{ partial "event-row.html" . }}
+  {{- else if eq $sec "projects" -}}
+    {{- $parts := slice .Title (.Params.description | default .Description) -}}
+    {{- range (.Params.tags | default slice) -}}{{- $parts = $parts | append . -}}{{- end -}}
+    {{- $queries = $queries | append (delimit $parts " ") -}}
+    {{ partial "project-card.html" (dict "page" . "featured" false "activeTag" $activeTag) }}
+  {{- else if eq $sec "blogs" -}}
     {{- $author := partial "author.html" . -}}
-    {{- $img := "" -}}
-    {{- with .Params.image -}}{{- $img = . | relURL -}}{{- end -}}
-    {{- $searchParts := slice .Title .Description $author.name (.Date.Format "January 2, 2006") (.Date.Format "2006") -}}
-    {{- range (.Params.tags | default slice) -}}{{- $searchParts = $searchParts | append . -}}{{- end -}}
-    {{- $out = $out | append (dict
-      "date" (.Date.Format "January 2, 2006")
-      "author" $author.name
-      "authorImg" ($author.avatar | relURL)
-      "title" .Title
-      "url" .RelPermalink
-      "description" .Description
-      "img" $img
-      "imgAlt" (.Params.imageAlt | default .Title)
-      "q" (delimit $searchParts " ")
-    ) -}}
+    {{- $parts := slice .Title .Description $author.name (.Date.Format "January 2, 2006") (.Date.Format "2006") -}}
+    {{- range (.Params.tags | default slice) -}}{{- $parts = $parts | append . -}}{{- end -}}
+    {{- $queries = $queries | append (delimit $parts " ") -}}
+    {{ partial "post-row.html" . }}
   {{- end -}}
 {{- end -}}
-
-{{- printf "<script type=\"application/json\" id=\"search-data\">%s</script>" ($out | jsonify) | safeHTML -}}
+</template>
+{{- printf "<script type=\"application/json\" id=\"search-data\">%s</script>" ($queries | jsonify) | safeHTML -}}
 {{ $js := resources.Get "js/search.js" | minify | fingerprint }}
-<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" data-base="{{ "" | relURL }}" defer></script>
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>

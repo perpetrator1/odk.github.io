@@ -1,10 +1,19 @@
 {{- $isEvents := eq .Section "events" -}}
-{{- $target := cond $isEvents "events" "posts" -}}
-{{- $pages := sort (where site.RegularPages "Section" $target) "Date" "desc" -}}
+{{- $isProjects := eq .Section "projects" -}}
+{{- $target := cond $isEvents "events" (cond $isProjects "projects" "posts") -}}
+{{- $rawPages := where site.RegularPages "Section" $target -}}
+{{- $pages := cond $isProjects (sort $rawPages "Weight" "asc") (sort $rawPages "Date" "desc") -}}
 {{- $limit := .Site.Config.Services.RSS.Limit -}}
 {{- if ge $limit 1 -}}
   {{- $pages = $pages | first $limit -}}
 {{- end -}}
+{{- $dated := slice -}}
+{{- range $pages -}}
+  {{- if not .Date.IsZero -}}
+    {{- $dated = $dated | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- $dated = sort $dated "Date" "desc" -}}
 {{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
@@ -12,7 +21,7 @@
     <link>{{ .Permalink }}</link>
     <description>{{ .Description | default .Site.Params.description }}</description>
     <language>{{ .Site.Language.Locale | default "en-us" }}</language>
-    {{- with index $pages 0 }}
+    {{- with index $dated 0 }}
     <lastBuildDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>
     {{- end }}
     {{- with .OutputFormats.Get "RSS" }}
@@ -21,18 +30,22 @@
     {{- range $pages }}
       {{- $link := .Permalink -}}
       {{- $guid := .Permalink -}}
-      {{- $desc := .Description -}}
-      {{- if $isEvents -}}
+      {{- $desc := .Description | default .Params.description -}}
+      {{- if or $isEvents $isProjects -}}
         {{- $linkInfo := partial "item-link.html" . -}}
-        {{- $dates := partial "event-dates.html" . -}}
         {{- $link = cond (strings.HasPrefix $linkInfo.rawUrl "http") $linkInfo.rawUrl (printf "%s#%s" $.Permalink $linkInfo.id) -}}
         {{- $guid = printf "%s#%s" $.Permalink $linkInfo.id -}}
-        {{- $desc = printf "%s · %s — %s" $dates.dateText .Params.location .Params.description -}}
+        {{- if $isEvents -}}
+          {{- $dates := partial "event-dates.html" . -}}
+          {{- $desc = printf "%s · %s — %s" $dates.dateText .Params.location .Params.description -}}
+        {{- end -}}
       {{- end }}
     <item>
       <title>{{ .Title }}</title>
       <link>{{ $link }}</link>
+      {{- if not .Date.IsZero }}
       <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
+      {{- end }}
       <guid>{{ $guid }}</guid>
       <description>{{ $desc | html }}</description>
     </item>

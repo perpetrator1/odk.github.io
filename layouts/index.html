@@ -135,3 +135,8 @@
   </section>
 </main>
 {{ end }}
+
+{{ define "scripts" }}
+  {{ $gridJs := resources.Get "js/latest-grid.js" | minify | fingerprint }}
+  <script src="{{ $gridJs.RelPermalink }}" integrity="{{ $gridJs.Data.Integrity }}"></script>
+{{ end }}

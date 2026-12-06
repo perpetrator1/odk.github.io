@@ -22,7 +22,7 @@
     {{- $announcements = $announcements | append . -}}
   {{- end -}}
 {{- end -}}
-{{- $announcements = first 6 $announcements -}}
+{{- $announcements = first 10 $announcements -}}
 
 <div class="latest-grid">
   {{- with $featuredPage -}}
@@ -33,38 +33,42 @@
     {{- $eyebrow := $home.Params.featured_label | default (cond $isEvent "FEATURED EVENT" (cond $isProject "FEATURED PROJECT" "FEATURED BLOG")) -}}
     {{- $ctaURL := cond (or $isEvent $isProject) (partial "item-url.html" $feat) $feat.RelPermalink -}}
 
-  <article class="event-card">
+    {{- $media := partial "media-attrs.html" (dict "image" ($feat.Params.image | default "") "poster" ($feat.Params.poster | default false) "top" $isPost) -}}
+
+  <article class="event-card{{ if $media.compactTablet }} event-card--compact-tablet{{ end }}">
     <span class="eyebrow">{{ $eyebrow }}</span>
     {{- with $feat.Params.image }}
-    <div class="media media--square{{ if $isPost }} media--top{{ end }}">
-      <img src="{{ . | relURL }}" alt="{{ $feat.Params.imageAlt | default $feat.Title }}" loading="lazy" />
+    <div class="{{ $media.class }}"{{ with $media.style }} style="{{ . | safeCSS }}"{{ end }}>
+      <img src="{{ . | relURL }}" alt="{{ $feat.Params.imageAlt | default $feat.Title }}" />
     </div>
     {{- end }}
 
-    <div class="event-meta">
-      {{- if $isEvent -}}
-        {{- $dates := partial "event-dates.html" $feat -}}
-        <span><i class="ph ph-calendar-blank" aria-hidden="true"></i> {{ $dates.shortDate }}</span>
-        <span><i class="ph ph-map-pin" aria-hidden="true"></i> {{ $feat.Params.short_location | default $feat.Params.location }}</span>
-      {{- else if $isProject -}}
-        {{- if $feat.Params.updated -}}
-          <span><i class="ph ph-calendar-blank" aria-hidden="true"></i> Updated {{ $feat.Date.Format "2 Jan 2006" }}</span>
+    <div class="event-card__body">
+      <div class="event-meta">
+        {{- if $isEvent -}}
+          {{- $dates := partial "event-dates.html" $feat -}}
+          <span><i class="ph ph-calendar-blank" aria-hidden="true"></i> {{ $dates.shortDate }}</span>
+          <span><i class="ph ph-map-pin" aria-hidden="true"></i> {{ $feat.Params.short_location | default $feat.Params.location }}</span>
+        {{- else if $isProject -}}
+          {{- if $feat.Params.updated -}}
+            <span><i class="ph ph-calendar-blank" aria-hidden="true"></i> Updated {{ $feat.Date.Format "2 Jan 2006" }}</span>
+          {{- end -}}
+          {{- with $feat.Params.tags -}}
+            <span><i class="ph ph-tag" aria-hidden="true"></i> {{ delimit (first 2 .) " · " }}</span>
+          {{- end -}}
+        {{- else -}}
+          {{- $author := partial "author.html" $feat -}}
+          <span><i class="ph ph-calendar-blank" aria-hidden="true"></i> {{ $feat.Date.Format "2 Jan 2006" }}</span>
+          <span><i class="ph ph-user" aria-hidden="true"></i> {{ $author.name }}</span>
         {{- end -}}
-        {{- with $feat.Params.tags -}}
-          <span><i class="ph ph-tag" aria-hidden="true"></i> {{ delimit (first 2 .) " · " }}</span>
-        {{- end -}}
-      {{- else -}}
-        {{- $author := partial "author.html" $feat -}}
-        <span><i class="ph ph-calendar-blank" aria-hidden="true"></i> {{ $feat.Date.Format "2 Jan 2006" }}</span>
-        <span><i class="ph ph-user" aria-hidden="true"></i> {{ $author.name }}</span>
-      {{- end -}}
-    </div>
+      </div>
 
-    <h3>{{ $feat.Title }}</h3>
-    <p>{{ $feat.Description | default $feat.Params.description }}</p>
-    <a class="pill pill--primary" href="{{ $ctaURL }}">
-      Read More <img src="{{ "assets/arrow-right.svg" | relURL }}" alt="" />
-    </a>
+      <h3>{{ $feat.Title }}</h3>
+      <p>{{ $feat.Description | default $feat.Params.description }}</p>
+      <a class="pill pill--primary" href="{{ $ctaURL }}">
+        Read More <img src="{{ "assets/arrow-right.svg" | relURL }}" alt="" />
+      </a>
+    </div>
   </article>
   {{- end -}}
 

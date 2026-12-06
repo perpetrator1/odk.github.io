@@ -21,13 +21,13 @@ Built-in Hugo taxonomies are disabled (`disableKinds = ["taxonomy", "term"]`). I
 
 ### 3. Zero-JS Filtering + Lightweight Search
 - **Filters**: The filter bar toggles via pure CSS (`#filter-toggle:checked` in `layouts/partials/listing-hero.html`) and native `<details>` dropdowns linking to the static pre-built filter pages. Note that while every tag and event type gets a static filter page, the quick-chip lists in `listing-hero.html` are curated lists (`Conference`, `Open Data Day`, `Workshop`, `Meetup` for events, and common `#Tags` for blogs/projects).
-- **Search**: Every listing page embeds a JSON index (`<script type="application/json" id="search-data">`) via `layouts/partials/search-scripts.html`. Typing in the search box triggers `assets/js/search.js` to filter items in the active view, hide pagination/featured cards, and sync `?q=` in the URL.
+- **Search**: Every listing page embeds pre-rendered card templates (`<template id="search-pool">`) and a query string index (`<script type="application/json" id="search-data">`) via `layouts/partials/search-scripts.html`. Typing in the search box triggers `assets/js/search.js` to filter matching cards in the active view, hide pagination/featured cards, and sync `?q=` in the URL.
 
 ### 4. Homepage "What’s Happening" Grid (`layouts/partials/latest-grid.html`)
 - **Featured Card (Left)**:
   1. If `content/_index.md` sets a manual override (`featured: "events/<id>"`, `"projects/<id>"`, or `"posts/<slug>"`), that item is shown (with optional `featured_label:`).
   2. When `featured: ""` in `content/_index.md`, it automatically picks the **newest dated item with `featured: true`** in its front matter (across posts, events, and projects with `updated:`), or falls back to the newest dated item overall.
-- **Announcements Feed (Right)**: Merges all **Blog posts**, all **Events**, and any **Projects with an `updated:` date** (enabled by `[frontmatter] date = ["date", "updated", ":default"]` in `hugo.toml`), sorts newest-first (`buildFuture = true` allows upcoming events), excludes the featured item and anything with `announce: false`, and displays the top 6.
+- **Announcements Feed (Right)**: Merges all **Blog posts**, all **Events**, and any **Projects with an `updated:` date** (enabled by `[frontmatter] date = ["date", "updated", ":default"]` in `hugo.toml`), sorts newest-first (`buildFuture = true` allows upcoming events), excludes the featured item and anything with `announce: false`, and renders up to 10 items (showing 6 by default/mobile, and automatically matching the featured card height on desktop via `assets/js/latest-grid.js`).
 
 ### 5. Section Featuring, Event Splitting, Project Ordering, Assets & RSS
 - **Featuring via Front Matter (`featured: true`)**:
@@ -36,8 +36,8 @@ Built-in Hugo taxonomies are disabled (`disableKinds = ["taxonomy", "term"]`). I
   - **Projects**: Pins the lowest-`weight` `featured: true` project to **LATEST PROJECT** on `/projects/`, and to the homepage when `updated:` is also set and it is the newest featured item.
 - **Upcoming vs. Previous Events (`layouts/partials/events-split.html`)**: Compares `end_date` (or `date` for single-day events) against the build date. Future/ongoing events appear under **Upcoming Events** (ascending) and `/events/upcoming/`; once their date passes, the next Hugo build moves them into **Previous Events** (descending, paginated by 8).
 - **Project Ordering**: Sorted by `weight` ascending (`100`, `200`, … on existing projects; new projects default to `weight: 50`).
-- **Assets**: Put images in `static/assets/` and reference them as `"assets/<filename>"` in front matter (or `"/assets/<filename>"` in Markdown). `assets/css/style.css` and `assets/js/search.js` are minified and fingerprinted via Hugo Pipes.
-- **RSS Feeds**: Generated at `/blog/index.xml` and `/events/index.xml` via `layouts/_default/section.rss.xml` (projects disables RSS in `content/projects/_index.md`).
+- **Assets**: Put images in `static/assets/` and reference them as `"assets/<filename>"` in front matter (or `"/assets/<filename>"` in Markdown). `assets/css/style.css` and `assets/js/*.js` are minified and fingerprinted via Hugo Pipes.
+- **RSS Feeds**: Generated at `/blog/index.xml`, `/events/index.xml`, and `/projects/index.xml` via `layouts/_default/section.rss.xml`.
 
 ---
 
@@ -58,7 +58,10 @@ Built-in Hugo taxonomies are disabled (`disableKinds = ["taxonomy", "term"]`). I
 ├── layouts/                   # Hugo templates, partials, shortcodes (`cta`), render hooks
 ├── assets/
 │   ├── css/style.css          # Unified stylesheet (minified & fingerprinted via Hugo Pipes)
-│   └── js/search.js           # Client-side search controller
+│   └── js/
+│       ├── latest-grid.js     # Homepage featured/announcements grid height sync
+│       ├── nav.js             # Mobile navigation drawer close & hash scroll helpers
+│       └── search.js          # Client-side search controller
 └── static/
     ├── favicon.png            # Website favicon
     └── assets/                # SVG vectors and image assets
@@ -152,7 +155,7 @@ Built-in Hugo taxonomies are disabled (`disableKinds = ["taxonomy", "term"]`). I
    description: "Short event description."
    image: "assets/event-my-event-2026.jpg"
    imageAlt: "Venue or poster description"
-   # poster: true              # Set true for portrait posters so they aren't square-cropped
+   # poster: true              # Set true for event posters so they keep their aspect ratio instead of being square-cropped
    # status: "upcoming"        # Optional override ("upcoming" or "previous")
    # announce: false           # Optional: exclude from homepage Announcements
    # draft: true               # Optional: hide from production builds

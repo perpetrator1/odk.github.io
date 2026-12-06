@@ -6,8 +6,6 @@ heading: "Our Projects"
 lead: "Open mapping portals, election informatics tools, cultural inventories, and civic datasets built by the OpenDataKerala community."
 aliases:
   - "/projects.html"
-outputs:
-  - "HTML"
 cascade:
   - target:
       kind: page

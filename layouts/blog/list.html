@@ -35,7 +35,7 @@
     <article class="featured">
       <div class="featured-copy">
         <span class="eyebrow">FEATURED</span>
-        <h2>{{ $featured.Title }}</h2>
+        <h2><a href="{{ $featured.RelPermalink }}">{{ $featured.Title }}</a></h2>
         <p>{{ $featured.Description }}</p>
         <a class="read-link" href="{{ $featured.RelPermalink }}">Read more &rarr;</a>
         <div class="author-meta">
@@ -53,23 +53,7 @@
 
     <div class="post-list">
       {{- range $paginator.Pages -}}
-        {{- $post := . -}}
-      <article class="post-row">
-        <div class="post-meta">
-          <time datetime="{{ $post.Date.Format "2006-01-02" }}">{{ $post.Date.Format "January 2, 2006" }}</time>
-          {{ partial "author-badge.html" (dict "page" $post "lazy" true) }}
-        </div>
-        <div class="post-content">
-          {{- with $post.Params.image }}
-          <a class="media" href="{{ $post.RelPermalink }}" aria-label="Read {{ $post.Title }}">
-            <img src="{{ . | relURL }}" alt="{{ $post.Params.imageAlt | default $post.Title }}" loading="lazy" />
-          </a>
-          {{- end }}
-          <a class="post-title" href="{{ $post.RelPermalink }}">{{ $post.Title }}</a>
-          <p>{{ $post.Description }}</p>
-          <a class="read-link" href="{{ $post.RelPermalink }}">Read more &rarr;</a>
-        </div>
-      </article>
+        {{ partial "post-row.html" . }}
       {{- end -}}
     </div>
   </section>

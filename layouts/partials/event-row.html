@@ -1,6 +1,6 @@
 {{- $link := partial "item-link.html" . -}}
 {{- $dates := partial "event-dates.html" . -}}
-{{- $mediaClass := cond (.Params.poster | default false) "media media--poster" "media media--square" -}}
+{{- $media := partial "media-attrs.html" (dict "image" (.Params.image | default "") "poster" (.Params.poster | default false) "square" true) -}}
 <article class="event-row" id="{{ $link.id }}">
   <div class="event-date" aria-hidden="true">
     <span class="event-date__month">{{ .Date.Format "Jan" | upper }}</span>
@@ -8,7 +8,7 @@
     <span class="event-date__year">{{ .Date.Format "2006" }}</span>
   </div>
 
-  <a class="{{ $mediaClass }}" href="{{ $link.url }}"{{ if $link.external }} target="_blank" rel="noopener"{{ end }} aria-label="{{ .Title }}">
+  <a class="{{ $media.class }}"{{ with $media.style }} style="{{ . | safeCSS }}"{{ end }} href="{{ $link.url }}"{{ if $link.external }} target="_blank" rel="noopener"{{ end }} aria-label="{{ .Title }}">
     {{- with .Params.image }}
     <img src="{{ . | relURL }}" alt="{{ $.Params.imageAlt | default $.Title }}" loading="lazy" />
     {{- end }}
