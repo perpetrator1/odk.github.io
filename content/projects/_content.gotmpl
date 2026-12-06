@@ -1,0 +1,27 @@
+{{ $tags := slice }}
+
+{{ range os.ReadDir "content/projects" }}
+  {{ if and (not .IsDir) (ne .Name "_index.md") (strings.HasSuffix .Name ".md") }}
+    {{ $raw := os.ReadFile (printf "content/projects/%s" .Name) }}
+    {{ $parts := split $raw "---" }}
+    {{ if ge (len $parts) 3 }}
+      {{ $fm := index $parts 1 | transform.Unmarshal }}
+      {{ if and $fm (or (not $fm.draft) site.BuildDrafts) }}
+        {{ range $fm.tags }}
+          {{ if not (in $tags .) }}{{ $tags = $tags | append . }}{{ end }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+{{ range $tags }}
+  {{ $.AddPage (dict
+    "kind" "section"
+    "path" (printf "tag/%s" (strings.TrimPrefix "#" . | urlize))
+    "title" (printf "Projects — %s" .)
+    "outputs" (slice "HTML")
+    "params" (dict "filterKind" "tag" "filterValue" .)
+    "build" (dict "render" "always" "list" "never")
+  ) }}
+{{ end }}

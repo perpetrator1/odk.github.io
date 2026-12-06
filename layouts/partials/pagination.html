@@ -1,0 +1,13 @@
+{{- if gt .TotalPages 1 -}}
+<nav class="pagination" aria-label="Pagination">
+  {{- if .HasPrev -}}
+    <a href="{{ .Prev.URL }}">Previous</a>
+  {{- end -}}
+  {{- range .Pagers -}}
+    <a href="{{ .URL }}"{{ if eq .PageNumber $.PageNumber }} aria-current="page"{{ end }}>{{ .PageNumber }}</a>
+  {{- end -}}
+  {{- if .HasNext -}}
+    <a href="{{ .Next.URL }}">Next</a>
+  {{- end -}}
+</nav>
+{{- end -}}

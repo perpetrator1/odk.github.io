@@ -1,0 +1,59 @@
+{{ $years := slice }}
+{{ $tags := slice }}
+{{ $authors := slice }}
+
+{{ range os.ReadDir "content/posts" }}
+  {{ if and (not .IsDir) (ne .Name "_index.md") (strings.HasSuffix .Name ".md") }}
+    {{ $raw := os.ReadFile (printf "content/posts/%s" .Name) }}
+    {{ $parts := split $raw "---" }}
+    {{ if ge (len $parts) 3 }}
+      {{ $fm := index $parts 1 | transform.Unmarshal }}
+      {{ if and $fm (or (not $fm.draft) site.BuildDrafts) }}
+        {{ with $fm.date }}
+          {{ $y := (time.AsTime (printf "%v" .)).Format "2006" }}
+          {{ if not (in $years $y) }}{{ $years = $years | append $y }}{{ end }}
+        {{ end }}
+        {{ $a := $fm.author | default "odk" }}
+        {{ if not (in $authors $a) }}{{ $authors = $authors | append $a }}{{ end }}
+        {{ range $fm.tags }}
+          {{ if not (in $tags .) }}{{ $tags = $tags | append . }}{{ end }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+{{ range $tags }}
+  {{ $.AddPage (dict
+    "kind" "section"
+    "path" (printf "tag/%s" (strings.TrimPrefix "#" . | urlize))
+    "title" (printf "Blogs — %s" .)
+    "outputs" (slice "HTML")
+    "params" (dict "filterKind" "tag" "filterValue" .)
+    "build" (dict "render" "always" "list" "never")
+  ) }}
+{{ end }}
+
+{{ range $years }}
+  {{ $.AddPage (dict
+    "kind" "section"
+    "path" (printf "year/%s" .)
+    "title" (printf "Blogs — %s" .)
+    "outputs" (slice "HTML")
+    "params" (dict "filterKind" "year" "filterValue" .)
+    "build" (dict "render" "always" "list" "never")
+  ) }}
+{{ end }}
+
+{{ range $authors }}
+  {{ $entry := index hugo.Data.authors . }}
+  {{ $name := cond (ne $entry nil) $entry.name (title .) }}
+  {{ $.AddPage (dict
+    "kind" "section"
+    "path" (printf "author/%s" (urlize .))
+    "title" (printf "Blogs — %s" $name)
+    "outputs" (slice "HTML")
+    "params" (dict "filterKind" "author" "filterValue" .)
+    "build" (dict "render" "always" "list" "never")
+  ) }}
+{{ end }}

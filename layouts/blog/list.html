@@ -1,0 +1,83 @@
+{{ define "main" }}
+{{- $fk := .Params.filterKind | default "" -}}
+{{- $fv := .Params.filterValue | default "" -}}
+{{- $all := sort (where site.RegularPages "Section" "posts") "Date" "desc" -}}
+
+{{- $featured := false -}}
+{{- $listPages := slice -}}
+
+{{- if eq $fk "" -}}
+  {{- $split := partialCached "split-featured.html" $all "blog" -}}
+  {{- $featured = $split.featured -}}
+  {{- $listPages = $split.rest -}}
+{{- else -}}
+  {{- range $all -}}
+    {{- $keep := false -}}
+    {{- if eq $fk "tag" -}}
+      {{- $keep = in .Params.tags $fv -}}
+    {{- else if eq $fk "year" -}}
+      {{- $keep = eq (.Date.Format "2006") $fv -}}
+    {{- else if eq $fk "author" -}}
+      {{- $keep = eq (.Params.author | default "odk") $fv -}}
+    {{- end -}}
+    {{- if $keep -}}{{- $listPages = $listPages | append . -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $paginator := .Paginate $listPages (site.Params.pagerSize | default 8) -}}
+{{- $.Scratch.Set "searchItems" (cond (eq $fk "") $all $listPages) -}}
+
+<main class="listing-main">
+  {{ partial "listing-hero.html" . }}
+
+  <section class="section section--blog">
+    {{- if and (eq $fk "") (eq $paginator.PageNumber 1) $featured -}}
+    <article class="featured">
+      <div class="featured-copy">
+        <span class="eyebrow">FEATURED</span>
+        <h2>{{ $featured.Title }}</h2>
+        <p>{{ $featured.Description }}</p>
+        <a class="read-link" href="{{ $featured.RelPermalink }}">Read more &rarr;</a>
+        <div class="author-meta">
+          {{ partial "author-badge.html" (dict "page" $featured "lazy" false) }}
+          <time datetime="{{ $featured.Date.Format "2006-01-02" }}">{{ $featured.Date.Format "January 2, 2006" }}</time>
+        </div>
+      </div>
+      {{- with $featured.Params.image }}
+      <a class="media" href="{{ $featured.RelPermalink }}" aria-label="Read {{ $featured.Title }}">
+        <img src="{{ . | relURL }}" alt="{{ $featured.Params.imageAlt | default $featured.Title }}" />
+      </a>
+      {{- end }}
+    </article>
+    {{- end -}}
+
+    <div class="post-list">
+      {{- range $paginator.Pages -}}
+        {{- $post := . -}}
+      <article class="post-row">
+        <div class="post-meta">
+          <time datetime="{{ $post.Date.Format "2006-01-02" }}">{{ $post.Date.Format "January 2, 2006" }}</time>
+          {{ partial "author-badge.html" (dict "page" $post "lazy" true) }}
+        </div>
+        <div class="post-content">
+          {{- with $post.Params.image }}
+          <a class="media" href="{{ $post.RelPermalink }}" aria-label="Read {{ $post.Title }}">
+            <img src="{{ . | relURL }}" alt="{{ $post.Params.imageAlt | default $post.Title }}" loading="lazy" />
+          </a>
+          {{- end }}
+          <a class="post-title" href="{{ $post.RelPermalink }}">{{ $post.Title }}</a>
+          <p>{{ $post.Description }}</p>
+          <a class="read-link" href="{{ $post.RelPermalink }}">Read more &rarr;</a>
+        </div>
+      </article>
+      {{- end -}}
+    </div>
+  </section>
+
+  {{ partial "pagination.html" $paginator }}
+</main>
+{{ end }}
+
+{{ define "scripts" }}
+  {{ partial "search-scripts.html" (dict "section" "blogs" "items" ($.Scratch.Get "searchItems")) }}
+{{ end }}

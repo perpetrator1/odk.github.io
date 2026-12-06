@@ -1,0 +1,6 @@
+{{- $p := .page -}}
+{{- $author := partial "author.html" $p -}}
+<span class="author">
+  <img src="{{ $author.avatar | relURL }}" alt="{{ $author.name }}" width="25" height="25"{{ if .lazy }} loading="lazy"{{ end }} />
+  <span>{{ $author.name }}</span>
+</span>

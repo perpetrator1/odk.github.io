@@ -1,0 +1,7 @@
+{{- $src := partial "resolve-url.html" .Destination -}}
+<figure>
+  <img src="{{ $src }}" alt="{{ .Text }}" />
+  {{- with .Title }}
+  <figcaption>{{ . }}</figcaption>
+  {{- end }}
+</figure>

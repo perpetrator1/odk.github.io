@@ -1,0 +1,49 @@
+{{ define "main" }}
+{{- $fk := .Params.filterKind | default "" -}}
+{{- $fv := .Params.filterValue | default "" -}}
+{{- $all := sort (where site.RegularPages "Section" "projects") "Weight" "asc" -}}
+
+{{- $featured := false -}}
+{{- $list := slice -}}
+
+{{- if eq $fk "tag" -}}
+  {{- range $all -}}
+    {{- if in .Params.tags $fv -}}{{- $list = $list | append . -}}{{- end -}}
+  {{- end -}}
+{{- else -}}
+  {{- $split := partialCached "split-featured.html" $all "projects" -}}
+  {{- $featured = $split.featured -}}
+  {{- $list = $split.rest -}}
+{{- end -}}
+
+{{- $paginator := .Paginate $list (site.Params.pagerSize | default 8) -}}
+{{- $.Scratch.Set "searchItems" (cond (eq $fk "") $all $list) -}}
+
+<main class="listing-main">
+  {{ partial "listing-hero.html" . }}
+
+  {{- if and (eq $fk "") (eq $paginator.PageNumber 1) $featured }}
+  <section class="section projects-section" aria-labelledby="latest-project-heading">
+    <h2 class="eyebrow" id="latest-project-heading">LATEST PROJECT</h2>
+    {{ partial "project-card.html" (dict "page" $featured "featured" true) }}
+  </section>
+  {{- end }}
+
+  <section class="section projects-section"{{ if eq $fk "" }} aria-labelledby="archive-projects-heading"{{ end }}>
+    {{- if eq $fk "" }}
+    <h2 class="eyebrow eyebrow--muted" id="archive-projects-heading">ALL PROJECTS</h2>
+    {{- end }}
+    <div class="projects-grid">
+      {{- range $paginator.Pages -}}
+        {{ partial "project-card.html" (dict "page" . "featured" false "activeTag" $fv) }}
+      {{- end -}}
+    </div>
+  </section>
+
+  {{ partial "pagination.html" $paginator }}
+</main>
+{{ end }}
+
+{{ define "scripts" }}
+  {{ partial "search-scripts.html" (dict "section" "projects" "items" ($.Scratch.Get "searchItems") "activeTag" (.Params.filterValue | default "")) }}
+{{ end }}

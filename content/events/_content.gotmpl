@@ -1,0 +1,52 @@
+{{ $types := slice }}
+{{ $years := slice }}
+
+{{ range os.ReadDir "content/events" }}
+  {{ if and (not .IsDir) (ne .Name "_index.md") (strings.HasSuffix .Name ".md") }}
+    {{ $raw := os.ReadFile (printf "content/events/%s" .Name) }}
+    {{ $parts := split $raw "---" }}
+    {{ if ge (len $parts) 3 }}
+      {{ $fm := index $parts 1 | transform.Unmarshal }}
+      {{ if and $fm (or (not $fm.draft) site.BuildDrafts) }}
+        {{ with $fm.date }}
+          {{ $y := (time.AsTime (printf "%v" .)).Format "2006" }}
+          {{ if not (in $years $y) }}{{ $years = $years | append $y }}{{ end }}
+        {{ end }}
+        {{ range $fm.types }}
+          {{ if not (in $types .) }}{{ $types = $types | append . }}{{ end }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+{{ $.AddPage (dict
+  "kind" "section"
+  "path" "upcoming"
+  "title" "Upcoming Events"
+  "outputs" (slice "HTML")
+  "params" (dict "filterKind" "upcoming" "filterValue" "Upcoming")
+  "build" (dict "render" "always" "list" "never")
+) }}
+
+{{ range $types }}
+  {{ $.AddPage (dict
+    "kind" "section"
+    "path" (printf "type/%s" (urlize .))
+    "title" (printf "Events — %s" .)
+    "outputs" (slice "HTML")
+    "params" (dict "filterKind" "type" "filterValue" .)
+    "build" (dict "render" "always" "list" "never")
+  ) }}
+{{ end }}
+
+{{ range $years }}
+  {{ $.AddPage (dict
+    "kind" "section"
+    "path" (printf "year/%s" .)
+    "title" (printf "Events — %s" .)
+    "outputs" (slice "HTML")
+    "params" (dict "filterKind" "year" "filterValue" .)
+    "build" (dict "render" "always" "list" "never")
+  ) }}
+{{ end }}

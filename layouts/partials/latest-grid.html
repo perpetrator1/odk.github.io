@@ -1,0 +1,103 @@
+{{- $home := . -}}
+{{- $featuredPage := false -}}
+{{- with $home.Params.featured -}}
+  {{- $featuredPage = site.GetPage . -}}
+{{- end -}}
+
+{{- $datedPool := where site.RegularPages "Section" "in" (slice "posts" "events") -}}
+{{- range where site.RegularPages "Section" "projects" -}}
+  {{- if .Params.updated -}}
+    {{- $datedPool = $datedPool | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- $datedPool = sort $datedPool "Date" "desc" -}}
+
+{{- if not $featuredPage -}}
+  {{- $featuredPage = index (where $datedPool "Params.featured" true) 0 | default (index $datedPool 0) -}}
+{{- end -}}
+
+{{- $announcements := slice -}}
+{{- range $datedPool -}}
+  {{- if and (ne . $featuredPage) (ne .Params.announce false) -}}
+    {{- $announcements = $announcements | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- $announcements = first 6 $announcements -}}
+
+<div class="latest-grid">
+  {{- with $featuredPage -}}
+    {{- $feat := . -}}
+    {{- $isEvent := eq $feat.Section "events" -}}
+    {{- $isProject := eq $feat.Section "projects" -}}
+    {{- $isPost := eq $feat.Section "posts" -}}
+    {{- $eyebrow := $home.Params.featured_label | default (cond $isEvent "FEATURED EVENT" (cond $isProject "FEATURED PROJECT" "FEATURED BLOG")) -}}
+    {{- $ctaURL := cond (or $isEvent $isProject) (partial "item-url.html" $feat) $feat.RelPermalink -}}
+
+  <article class="event-card">
+    <span class="eyebrow">{{ $eyebrow }}</span>
+    {{- with $feat.Params.image }}
+    <div class="media media--square{{ if $isPost }} media--top{{ end }}">
+      <img src="{{ . | relURL }}" alt="{{ $feat.Params.imageAlt | default $feat.Title }}" loading="lazy" />
+    </div>
+    {{- end }}
+
+    <div class="event-meta">
+      {{- if $isEvent -}}
+        {{- $dates := partial "event-dates.html" $feat -}}
+        <span><i class="ph ph-calendar-blank" aria-hidden="true"></i> {{ $dates.shortDate }}</span>
+        <span><i class="ph ph-map-pin" aria-hidden="true"></i> {{ $feat.Params.short_location | default $feat.Params.location }}</span>
+      {{- else if $isProject -}}
+        {{- if $feat.Params.updated -}}
+          <span><i class="ph ph-calendar-blank" aria-hidden="true"></i> Updated {{ $feat.Date.Format "2 Jan 2006" }}</span>
+        {{- end -}}
+        {{- with $feat.Params.tags -}}
+          <span><i class="ph ph-tag" aria-hidden="true"></i> {{ delimit (first 2 .) " · " }}</span>
+        {{- end -}}
+      {{- else -}}
+        {{- $author := partial "author.html" $feat -}}
+        <span><i class="ph ph-calendar-blank" aria-hidden="true"></i> {{ $feat.Date.Format "2 Jan 2006" }}</span>
+        <span><i class="ph ph-user" aria-hidden="true"></i> {{ $author.name }}</span>
+      {{- end -}}
+    </div>
+
+    <h3>{{ $feat.Title }}</h3>
+    <p>{{ $feat.Description | default $feat.Params.description }}</p>
+    <a class="pill pill--primary" href="{{ $ctaURL }}">
+      Read More <img src="{{ "assets/arrow-right.svg" | relURL }}" alt="" />
+    </a>
+  </article>
+  {{- end -}}
+
+  <section class="announcements" aria-label="Announcements">
+    <span class="eyebrow">ANNOUNCEMENTS</span>
+    <div class="announcements-list">
+      {{- range $announcements -}}
+        {{- $item := . -}}
+        {{- $kind := cond (eq $item.Section "events") "EVENT" (cond (eq $item.Section "projects") "PROJECT" "BLOG") -}}
+        {{- $metaText := printf "Posted on %s" ($item.Date.Format "2 Jan 2006") -}}
+        {{- $href := $item.RelPermalink -}}
+        {{- if eq $item.Section "events" -}}
+          {{- $dates := partial "event-dates.html" $item -}}
+          {{- $metaText = printf "%s · %s" $dates.shortDate ($item.Params.short_location | default $item.Params.location) -}}
+          {{- $href = partial "item-url.html" $item -}}
+        {{- else if eq $item.Section "projects" -}}
+          {{- $metaText = printf "Updated %s" ($item.Date.Format "2 Jan 2006") -}}
+          {{- $href = partial "item-url.html" $item -}}
+        {{- end -}}
+
+      <a class="update" href="{{ $href }}">
+        {{- with $item.Params.image }}
+        <div class="media media--square{{ if eq $item.Section "posts" }} media--top{{ end }}">
+          <img src="{{ . | relURL }}" alt="{{ $item.Params.imageAlt | default $item.Title }}" loading="lazy" />
+        </div>
+        {{- end }}
+        <span class="update-body">
+          <small>{{ $kind }}</small>
+          <strong>{{ $item.Title }}</strong>
+          <em>{{ $metaText }}</em>
+        </span>
+      </a>
+      {{- end -}}
+    </div>
+  </section>
+</div>

@@ -1,0 +1,28 @@
+{{- $link := partial "item-link.html" . -}}
+{{- $dates := partial "event-dates.html" . -}}
+{{- $mediaClass := cond (.Params.poster | default false) "media media--poster" "media media--square" -}}
+<article class="event-row" id="{{ $link.id }}">
+  <div class="event-date" aria-hidden="true">
+    <span class="event-date__month">{{ .Date.Format "Jan" | upper }}</span>
+    <span class="event-date__day">{{ .Date.Format "02" }}</span>
+    <span class="event-date__year">{{ .Date.Format "2006" }}</span>
+  </div>
+
+  <a class="{{ $mediaClass }}" href="{{ $link.url }}"{{ if $link.external }} target="_blank" rel="noopener"{{ end }} aria-label="{{ .Title }}">
+    {{- with .Params.image }}
+    <img src="{{ . | relURL }}" alt="{{ $.Params.imageAlt | default $.Title }}" loading="lazy" />
+    {{- end }}
+  </a>
+
+  <div class="event-details">
+    <h3><a href="{{ $link.url }}"{{ if $link.external }} target="_blank" rel="noopener"{{ end }}>{{ .Title }}</a></h3>
+
+    <div class="event-meta">
+      <span><i class="ph ph-calendar-blank" aria-hidden="true"></i> {{ $dates.dateText }}</span>
+      <span><i class="ph ph-map-pin" aria-hidden="true"></i> {{ .Params.location }}</span>
+    </div>
+
+    <p>{{ .Params.description }}</p>
+    {{ partial "actions.html" .Params.actions }}
+  </div>
+</article>

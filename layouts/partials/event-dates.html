@@ -1,0 +1,18 @@
+{{- $start := .Date -}}
+{{- $dateText := .Params.dateText | default "" -}}
+{{- if not $dateText -}}
+  {{- if .Params.end_date -}}
+    {{- $end := time.AsTime (printf "%v" .Params.end_date) -}}
+    {{- if eq ($start.Format "2006-01") ($end.Format "2006-01") -}}
+      {{- $dateText = printf "%s–%s" ($start.Format "2") ($end.Format "2 Jan 2006") -}}
+    {{- else if eq ($start.Format "2006") ($end.Format "2006") -}}
+      {{- $dateText = printf "%s–%s" ($start.Format "2 Jan") ($end.Format "2 Jan 2006") -}}
+    {{- else -}}
+      {{- $dateText = printf "%s–%s" ($start.Format "2 Jan 2006") ($end.Format "2 Jan 2006") -}}
+    {{- end -}}
+  {{- else -}}
+    {{- $dateText = $start.Format "2 Jan 2006" -}}
+  {{- end -}}
+{{- end -}}
+{{- $shortDate := .Params.short_date | default (cond (isset .Params "end_date") $dateText ($start.Format "2 Jan 2006")) -}}
+{{- return (dict "dateText" $dateText "shortDate" $shortDate) -}}
