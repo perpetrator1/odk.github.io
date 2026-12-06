@@ -194,4 +194,12 @@ Built-in Hugo taxonomies are disabled (`disableKinds = ["taxonomy", "term"]`). I
    hugo --cleanDestinationDir --minify
    ```
    This builds the static site into `public/` (both `public/` and `resources/` are gitignored).
-4. **Commit & Deploy**: Commit your changes in `content/`, `data/`, `static/assets/`, etc., and deploy/rebuild with Hugo (rebuilding automatically transitions past events from *Upcoming* to *Previous*).
+4. **Commit & Deploy**: Commit and push your changes to `main`. GitHub Actions builds and publishes the site automatically (rebuilding also transitions past events from *Upcoming* to *Previous*).
+
+### GitHub Pages Setup
+
+The workflow in `.github/workflows/pages.yml` deploys the site on every push to `main` and can also be run manually from the Actions tab. To enable it:
+
+1. In the repository's **Settings → Pages**, set the build and deployment source to **GitHub Actions**.
+2. Keep the custom domain set to `opendatakerala.org`. The `static/CNAME` file is copied into each published build.
+3. Ensure the domain's DNS records point to GitHub Pages.
