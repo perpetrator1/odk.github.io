@@ -1,8 +1,7 @@
 {{- $home := "" | relURL -}}
 <header class="site-header">
   <a class="logo" href="{{ $home }}" aria-label="OpenDataKerala home">
-    <img src="{{ "assets/logo-mark.svg" | relURL }}" alt="" />
-    <img src="{{ "assets/logo-wordmark.svg" | relURL }}" alt="" />
+    <img src="{{ "assets/logo.svg" | relURL }}" alt="" width="308" height="45" />
   </a>
 
   <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation" autocomplete="off" />
@@ -16,7 +15,7 @@
     </details>
     <a href="{{ $home }}#stories">News</a>
     <a href="{{ "blog/" | relURL }}"{{ if or (eq .Section "blog") (eq .Section "posts") }} aria-current="page"{{ end }}>Blogs</a>
-    <a class="pill pill--primary" href="{{ $home }}#community">
+    <a class="pill pill--primary" href="https://t.me/opendatakerala" target="_blank" rel="noopener">
       Get Involved <img src="{{ "assets/arrow-right.svg" | relURL }}" alt="" />
     </a>
   </nav>

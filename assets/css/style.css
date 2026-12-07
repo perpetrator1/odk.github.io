@@ -338,14 +338,12 @@ main {
 .logo {
   display: inline-flex;
   align-items: center;
-  gap: clamp(0.3125rem, 0.7vw, 0.5rem);
   height: clamp(1.8125rem, 4.5vw, 2.75rem);
   flex-shrink: 0;
   transition: opacity 0.2s ease;
 }
 a.logo:hover { opacity: 0.85; }
-.logo img:first-child { width: auto; height: 100%; }
-.logo img:last-child { width: auto; height: 67%; }
+.logo img { width: auto; height: 100%; }
 
 .nav {
   flex: 1;
@@ -1605,9 +1603,8 @@ footer {
   margin-top: clamp(3.75rem, 10vw, 7.5rem);
 }
 
-.footer-brand .logo { width: 100%; height: auto; gap: 2.38%; }
-.footer-brand .logo img:first-child { width: 19.1%; height: auto; }
-.footer-brand .logo img:last-child { width: 78.52%; height: auto; }
+.footer-brand .logo { width: 100%; height: auto; }
+.footer-brand .logo img { width: 100%; height: auto; }
 
 .copyright {
   display: inline-flex;
