@@ -39,7 +39,7 @@
     <span class="eyebrow">{{ $eyebrow }}</span>
     {{- with $feat.Params.image }}
     <div class="{{ $media.class }}"{{ with $media.style }} style="{{ . | safeCSS }}"{{ end }}>
-      <img src="{{ . | relURL }}" alt="{{ $feat.Params.imageAlt | default $feat.Title }}" />
+      {{ partial "picture.html" (dict "src" . "alt" ($feat.Params.imageAlt | default $feat.Title) "sizes" "(max-width: 52.5rem) calc(100vw - 4.5rem), 500px" "fetchpriority" "high") }}
     </div>
     {{- end }}
 
@@ -92,7 +92,7 @@
       <a class="update" href="{{ $href }}">
         {{- with $item.Params.image }}
         <div class="media media--square{{ if eq $item.Section "posts" }} media--top{{ end }}">
-          <img src="{{ . | relURL }}" alt="{{ $item.Params.imageAlt | default $item.Title }}" loading="lazy" />
+          {{ partial "picture.html" (dict "src" . "alt" ($item.Params.imageAlt | default $item.Title) "sizes" "100px" "lazy" true) }}
         </div>
         {{- end }}
         <span class="update-body">

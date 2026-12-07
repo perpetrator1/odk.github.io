@@ -6,7 +6,7 @@
   <div class="post-content">
     {{- with .Params.image }}
     <a class="media" href="{{ $.RelPermalink }}" aria-label="Read {{ $.Title }}">
-      <img src="{{ . | relURL }}" alt="{{ $.Params.imageAlt | default $.Title }}" loading="lazy" />
+      {{ partial "picture.html" (dict "src" . "alt" ($.Params.imageAlt | default $.Title) "sizes" "(max-width: 52.5rem) calc(100vw - 2.5rem), 720px" "lazy" true) }}
     </a>
     {{- end }}
     <a class="post-title" href="{{ .RelPermalink }}">{{ .Title }}</a>

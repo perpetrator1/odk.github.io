@@ -10,7 +10,7 @@
 
   <a class="{{ $media.class }}"{{ with $media.style }} style="{{ . | safeCSS }}"{{ end }} href="{{ $link.url }}"{{ if $link.external }} target="_blank" rel="noopener"{{ end }} aria-label="{{ .Title }}">
     {{- with .Params.image }}
-    <img src="{{ . | relURL }}" alt="{{ $.Params.imageAlt | default $.Title }}" loading="lazy" />
+    {{ partial "picture.html" (dict "src" . "alt" ($.Params.imageAlt | default $.Title) "sizes" "(max-width: 52.5rem) min(43.75rem, calc(100vw - 2.5rem)), (max-width: 60rem) 43vw, 400px" "lazy" true) }}
     {{- end }}
   </a>
 

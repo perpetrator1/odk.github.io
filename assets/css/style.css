@@ -72,6 +72,8 @@ img, svg {
   max-width: 100%;
 }
 
+picture { display: contents; }
+
 [hidden] { display: none !important; }
 
 a:focus-visible,
@@ -976,8 +978,10 @@ a.logo:hover { opacity: 0.85; }
   overflow: hidden;
 }
 
-.story > img {
+.story > img,
+.story > picture > img {
   width: 100%;
+  height: auto;
   margin-top: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;

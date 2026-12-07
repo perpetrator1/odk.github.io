@@ -45,7 +45,7 @@
       </div>
       {{- with $featured.Params.image }}
       <a class="media" href="{{ $featured.RelPermalink }}" aria-label="Read {{ $featured.Title }}">
-        <img src="{{ . | relURL }}" alt="{{ $featured.Params.imageAlt | default $featured.Title }}" />
+        {{ partial "picture.html" (dict "src" . "alt" ($featured.Params.imageAlt | default $featured.Title) "sizes" "(max-width: 60rem) calc(100vw - 2.5rem), 525px" "fetchpriority" "high") }}
       </a>
       {{- end }}
     </article>

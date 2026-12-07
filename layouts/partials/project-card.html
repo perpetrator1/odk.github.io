@@ -6,7 +6,7 @@
 <article class="{{ cond $featured "project-featured" "project-card" }}" id="{{ $link.id }}">
   <a class="media" href="{{ $link.url }}"{{ if $link.external }} target="_blank" rel="noopener"{{ end }} aria-label="{{ $p.Title }}">
     {{- with $p.Params.image }}
-    <img src="{{ . | relURL }}" alt="{{ $p.Params.imageAlt | default $p.Title }}"{{ if not $featured }} loading="lazy"{{ end }} />
+    {{ partial "picture.html" (dict "src" . "alt" ($p.Params.imageAlt | default $p.Title) "sizes" "(max-width: 52.5rem) calc(100vw - 2rem), 540px" "lazy" (not $featured) "fetchpriority" (cond $featured "high" "")) }}
     {{- end }}
   </a>
   <div class="project-details">
