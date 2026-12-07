@@ -23,6 +23,15 @@
   {{ end }}
 {{ end }}
 
+{{ $.AddPage (dict
+  "kind" "section"
+  "path" "all"
+  "title" "All Blogs"
+  "outputs" (slice "HTML")
+  "params" (dict "filterKind" "all" "filterValue" "All")
+  "build" (dict "render" "always" "list" "never")
+) }}
+
 {{ range $tags }}
   {{ $.AddPage (dict
     "kind" "section"

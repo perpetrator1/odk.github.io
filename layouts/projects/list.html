@@ -6,7 +6,9 @@
 {{- $featured := false -}}
 {{- $list := slice -}}
 
-{{- if eq $fk "tag" -}}
+{{- if eq $fk "all" -}}
+  {{- $list = $all -}}
+{{- else if eq $fk "tag" -}}
   {{- range $all -}}
     {{- if in .Params.tags $fv -}}{{- $list = $list | append . -}}{{- end -}}
   {{- end -}}
@@ -16,7 +18,8 @@
   {{- $list = $split.rest -}}
 {{- end -}}
 
-{{- $paginator := .Paginate $list (site.Params.pagerSize | default 8) -}}
+{{- $pageSize := cond (eq $fk "all") (int (math.Max (float (len $list)) 1.0)) (site.Params.pagerSize | default 8) -}}
+{{- $paginator := .Paginate $list $pageSize -}}
 {{- $.Scratch.Set "searchItems" (cond (eq $fk "") $all $list) -}}
 
 <main class="listing-main">
@@ -40,7 +43,7 @@
     </div>
   </section>
 
-  {{ partial "pagination.html" $paginator }}
+  {{ partial "pagination.html" (dict "paginator" $paginator "page" .) }}
 </main>
 {{ end }}
 

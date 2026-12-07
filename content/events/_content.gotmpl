@@ -22,6 +22,15 @@
 
 {{ $.AddPage (dict
   "kind" "section"
+  "path" "all"
+  "title" "All Events"
+  "outputs" (slice "HTML")
+  "params" (dict "filterKind" "all" "filterValue" "All")
+  "build" (dict "render" "always" "list" "never")
+) }}
+
+{{ $.AddPage (dict
+  "kind" "section"
   "path" "upcoming"
   "title" "Upcoming Events"
   "outputs" (slice "HTML")

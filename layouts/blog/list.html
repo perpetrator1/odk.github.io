@@ -10,6 +10,8 @@
   {{- $split := partialCached "split-featured.html" $all "blog" -}}
   {{- $featured = $split.featured -}}
   {{- $listPages = $split.rest -}}
+{{- else if eq $fk "all" -}}
+  {{- $listPages = $all -}}
 {{- else -}}
   {{- range $all -}}
     {{- $keep := false -}}
@@ -24,7 +26,8 @@
   {{- end -}}
 {{- end -}}
 
-{{- $paginator := .Paginate $listPages (site.Params.pagerSize | default 8) -}}
+{{- $pageSize := cond (eq $fk "all") (int (math.Max (float (len $listPages)) 1.0)) (site.Params.pagerSize | default 8) -}}
+{{- $paginator := .Paginate $listPages $pageSize -}}
 {{- $.Scratch.Set "searchItems" (cond (eq $fk "") $all $listPages) -}}
 
 <main class="listing-main">
@@ -58,7 +61,7 @@
     </div>
   </section>
 
-  {{ partial "pagination.html" $paginator }}
+  {{ partial "pagination.html" (dict "paginator" $paginator "page" .) }}
 </main>
 {{ end }}
 

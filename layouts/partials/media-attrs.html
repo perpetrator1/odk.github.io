@@ -10,6 +10,7 @@
 {{- $mediaClasses := slice "media" -}}
 {{- $mediaStyle := "" -}}
 {{- $compactTablet := false -}}
+{{- $effectiveRatio := div 16.0 9.0 -}}
 
 {{- if $img -}}
   {{- $cleanImg := strings.TrimPrefix "/" $img -}}
@@ -20,15 +21,15 @@
   {{- $imgH := 0 -}}
 
   {{- if and $isRaster (not $isRemote) -}}
-    {{- $staticPath := printf "static/%s" $cleanImg -}}
-    {{- if fileExists $staticPath -}}
-      {{- $cfg := imageConfig $staticPath -}}
-      {{- $imgW = $cfg.Width -}}
-      {{- $imgH = $cfg.Height -}}
+    {{- with resources.Get $cleanImg -}}
+      {{- $imgW = .Width -}}
+      {{- $imgH = .Height -}}
     {{- else -}}
-      {{- with resources.Get $cleanImg -}}
-        {{- $imgW = .Width -}}
-        {{- $imgH = .Height -}}
+      {{- $staticPath := printf "static/%s" $cleanImg -}}
+      {{- if fileExists $staticPath -}}
+        {{- $cfg := imageConfig $staticPath -}}
+        {{- $imgW = $cfg.Width -}}
+        {{- $imgH = $cfg.Height -}}
       {{- end -}}
     {{- end -}}
   {{- end -}}
@@ -37,8 +38,10 @@
     {{- $ratio := div (float $imgW) (float $imgH) -}}
     {{- if lt $ratio 0.68 -}}
       {{- $mediaClasses = $mediaClasses | append "media--poster" "media--contain" -}}
+      {{- $effectiveRatio = 0.75 -}}
     {{- else if le $ratio 2.05 -}}
       {{- $mediaStyle = printf "--media-ratio: %d / %d;" $imgW $imgH -}}
+      {{- $effectiveRatio = $ratio -}}
     {{- else if gt $ratio 2.2 -}}
       {{- $mediaClasses = $mediaClasses | append "media--contain" -}}
     {{- end -}}
@@ -49,6 +52,7 @@
   {{- else if $isPoster -}}
     {{- $mediaClasses = $mediaClasses | append "media--poster" "media--portrait" -}}
     {{- $compactTablet = true -}}
+    {{- $effectiveRatio = 0.75 -}}
   {{- end -}}
 
   {{- if and $isTop (not (in $mediaClasses "media--contain")) -}}
@@ -60,4 +64,5 @@
   "class" (delimit $mediaClasses " ")
   "style" $mediaStyle
   "compactTablet" $compactTablet
+  "ratio" $effectiveRatio
 ) -}}

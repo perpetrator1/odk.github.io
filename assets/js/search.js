@@ -14,41 +14,29 @@
   }
 
   const TYPES = {
-    events: {
-      featured: "[aria-labelledby='featured-event-heading'], [aria-labelledby='upcoming-events-heading']",
-      heading: "#previous-events-heading",
-      list: "main.listing-main .events-section:last-of-type .event-list",
-      empty: "No matching events found.",
-    },
-    projects: {
-      featured: "[aria-labelledby='latest-project-heading']",
-      heading: "#archive-projects-heading",
-      list: ".projects-grid",
-      empty: "No matching projects found.",
-    },
-    blogs: {
-      featured: ".section--blog .featured",
-      list: ".section--blog .post-list",
-      empty: "No matching blog posts found.",
-    },
+    events: [
+      "main.listing-main .events-section:last-of-type .event-list",
+      "[aria-labelledby='featured-event-heading'], [aria-labelledby='upcoming-events-heading'], #previous-events-heading",
+      "events",
+    ],
+    projects: [".projects-grid", "[aria-labelledby='latest-project-heading'], #archive-projects-heading", "projects"],
+    blogs: [".section--blog .post-list", ".section--blog .featured", "blog posts"],
   };
 
   const cfg = TYPES[controls.dataset.listing];
-  const listEl = cfg && document.querySelector(cfg.list);
+  const listEl = cfg && document.querySelector(cfg[0]);
   if (!listEl) return;
 
   const input = controls.querySelector(".listing-search__input");
   const clearBtn = controls.querySelector(".listing-search__clear");
   const filterToggle = controls.querySelector(".filter-toggle");
-  const featuredEls = cfg.featured ? document.querySelectorAll(cfg.featured) : [];
-  const headingEl = cfg.heading ? document.querySelector(cfg.heading) : null;
-  const paginationEl = document.querySelector(".pagination");
-
+  const hideEls = [...document.querySelectorAll(`${cfg[1]}, .pagination`)];
   const initialNodes = Array.from(listEl.children);
   const poolNodes = Array.from(pool.content.children);
+
   const emptyEl = document.createElement("div");
   emptyEl.className = "listing-empty";
-  emptyEl.innerHTML = `<p>${cfg.empty}</p><button type="button" class="listing-empty__reset">Clear search</button>`;
+  emptyEl.innerHTML = `<p>No matching ${cfg[2]} found.</p><button type="button" class="listing-empty__reset">Clear search</button>`;
 
   const norm = (v) =>
     String(v ?? "")
@@ -62,23 +50,15 @@
   const haystack = queries.map(norm);
 
   // Keep matched cards mounted in place so Safari does not flash or re-load images per keystroke.
-  const syncNodes = (nextNodes) => {
+  const syncNodes = (next) => {
     const cur = listEl.children;
-    if (cur.length === nextNodes.length && nextNodes.every((n, i) => cur[i] === n)) return;
-    const keep = new Set(nextNodes);
-    Array.from(cur).forEach((child) => {
-      if (!keep.has(child)) child.remove();
-    });
-    nextNodes.forEach((node, i) => {
-      if (cur[i] !== node) listEl.insertBefore(node, cur[i] || null);
-    });
+    if (cur.length === next.length && next.every((n, i) => cur[i] === n)) return;
+    const keep = new Set(next);
+    Array.from(cur).forEach((el) => { if (!keep.has(el)) el.remove(); });
+    next.forEach((el, i) => { if (cur[i] !== el) listEl.insertBefore(el, cur[i] || null); });
   };
 
-  let urlTimer = 0;
-
-  const commitURL = () => {
-    clearTimeout(urlTimer);
-    urlTimer = 0;
+  const syncURL = () => {
     if (location.protocol === "file:") return;
     try {
       const q = input.value.trim();
@@ -87,34 +67,18 @@
       else p.delete("q");
       const qs = p.toString();
       const next = location.pathname + (qs ? `?${qs}` : "") + location.hash;
-      if (next !== location.pathname + location.search + location.hash) {
-        history.replaceState(null, "", next);
-      }
+      if (next !== location.pathname + location.search + location.hash) history.replaceState(null, "", next);
     } catch {}
   };
 
-  const flushURL = () => {
-    if (urlTimer) commitURL();
-  };
-
-  const apply = (immediate = false) => {
+  const apply = (updateURL = true) => {
     const q = norm(input.value);
     const active = Boolean(q);
     clearBtn.hidden = !input.value;
+    if (updateURL) syncURL();
+    hideEls.forEach((el) => { el.hidden = active; });
 
-    clearTimeout(urlTimer);
-    if (immediate) commitURL();
-    else urlTimer = setTimeout(commitURL, 300);
-
-    featuredEls.forEach((el) => { el.hidden = active; });
-    if (headingEl) headingEl.hidden = active;
-    if (paginationEl) paginationEl.hidden = active;
-
-    if (!active) {
-      syncNodes(initialNodes);
-      return;
-    }
-
+    if (!active) return syncNodes(initialNodes);
     const tokens = q.split(" ");
     const matches = poolNodes.filter((_, i) => tokens.every((t) => haystack[i].includes(t)));
     syncNodes(matches.length ? matches : [emptyEl]);
@@ -122,36 +86,29 @@
 
   const clear = () => {
     input.value = "";
-    apply(true);
+    apply();
     input.focus();
   };
 
   const initialQ = new URLSearchParams(location.search).get("q");
-  if (initialQ) input.value = initialQ;
+  if (initialQ) {
+    input.value = initialQ;
+    apply(false);
+  }
 
-  input.addEventListener("input", () => apply(false));
+  input.addEventListener("input", () => apply());
   clearBtn.addEventListener("click", clear);
-  listEl.addEventListener("pointerdown", (e) => {
-    if (e.target.closest("a")) flushURL();
-  });
   listEl.addEventListener("click", (e) => {
     if (e.target.closest(".listing-empty__reset")) clear();
   });
   controls.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" && e.target === input) {
+    if (e.key !== "Escape") return;
+    if (e.target === input && input.value) {
       e.preventDefault();
-      flushURL();
-    } else if (e.key === "Escape") {
-      if (e.target === input && input.value) {
-        e.preventDefault();
-        clear();
-      } else if (filterToggle?.checked) {
-        filterToggle.checked = false;
-        filterToggle.focus();
-      }
+      clear();
+    } else if (filterToggle?.checked) {
+      filterToggle.checked = false;
+      filterToggle.focus();
     }
   });
-  window.addEventListener("pagehide", flushURL);
-
-  if (initialQ) apply(true);
 })();

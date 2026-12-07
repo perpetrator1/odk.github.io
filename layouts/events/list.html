@@ -5,7 +5,9 @@
 {{- $allDesc := sort (where site.RegularPages "Section" "events") "Date" "desc" -}}
 {{- $filtered := slice -}}
 
-{{- if eq $fk "upcoming" -}}
+{{- if eq $fk "all" -}}
+  {{- $filtered = $allDesc -}}
+{{- else if eq $fk "upcoming" -}}
   {{- $filtered = $split.upcoming -}}
 {{- else if eq $fk "type" -}}
   {{- range $allDesc -}}
@@ -18,7 +20,8 @@
 {{- end -}}
 
 {{- $list := cond (ne $fk "") $filtered $split.previousRest -}}
-{{- $paginator := .Paginate $list (site.Params.pagerSize | default 8) -}}
+{{- $pageSize := cond (eq $fk "all") (int (math.Max (float (len $list)) 1.0)) (site.Params.pagerSize | default 8) -}}
+{{- $paginator := .Paginate $list $pageSize -}}
 {{- $.Scratch.Set "searchItems" (cond (eq $fk "") $allDesc $filtered) -}}
 
 <main class="listing-main">
@@ -57,7 +60,7 @@
   </section>
   {{- end }}
 
-  {{ partial "pagination.html" $paginator }}
+  {{ partial "pagination.html" (dict "paginator" $paginator "page" .) }}
 </main>
 {{ end }}
 

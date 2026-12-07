@@ -11,8 +11,6 @@
 
     {{ partial "footer.html" . }}
   </div>
-  {{ $navJs := resources.Get "js/nav.js" | minify | fingerprint }}
-  <script src="{{ $navJs.RelPermalink }}" integrity="{{ $navJs.Data.Integrity }}" defer></script>
   {{ block "scripts" . }}{{ end }}
 </body>
 

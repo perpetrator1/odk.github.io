@@ -4,7 +4,9 @@
 {{- $label := $secPage.Title | lower -}}
 {{- $fk := .Params.filterKind | default "" -}}
 {{- $fv := .Params.filterValue | default "" -}}
-{{- $isFiltered := ne $fk "" -}}
+{{- $defaultPager := site.Params.pagerSize | default 8 -}}
+{{- $isAll := eq $fk "all" -}}
+{{- $isFiltered := and (ne $fk "") (not $isAll) -}}
 {{- $pages := where site.RegularPages "Section" (cond (eq $key "blogs") "posts" $key) -}}
 
 {{- $years := slice -}}
@@ -42,7 +44,7 @@
   </div>
   <p>{{ $secPage.Params.lead }}</p>
   <div class="listing-controls" data-listing="{{ $key }}">
-    <input type="checkbox" id="filter-toggle" class="filter-toggle" aria-label="Filter {{ $label }}"{{ if $isFiltered }} checked{{ end }} />
+    <input type="checkbox" id="filter-toggle" class="filter-toggle" aria-label="Filter {{ $label }}"{{ if $isFiltered }} checked{{ end }} autocomplete="off" />
     <div class="listing-search" role="search">
       <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
       <input type="search" class="listing-search__input" placeholder="Search {{ $label }}…" aria-label="Search {{ $label }}" autocomplete="off" />
@@ -55,7 +57,10 @@
     </div>
 
     <div class="listing-filters" id="listing-filters">
-      <a class="filter-chip" href="{{ $baseHref }}" aria-pressed="{{ not $isFiltered }}">All</a>
+      <a class="filter-chip" href="{{ $baseHref }}" aria-pressed="{{ eq $fk "" }}">All</a>
+      {{- if or $isAll (gt (len $pages) $defaultPager) }}
+      <a class="filter-chip{{ if not $isAll }} filter-chip--nojs{{ end }}" href="{{ cond $isAll $baseHref (printf "%sall/" $baseHref) }}" aria-pressed="{{ $isAll }}">View all ({{ len $pages }})</a>
+      {{- end }}
 
       {{- if eq $key "events" -}}
         {{- $chips := slice (dict "label" "Upcoming" "path" "events/upcoming/") -}}
@@ -84,7 +89,7 @@
 
       {{- if gt (len $years) 0 -}}
         {{- $yearAct := eq $fk "year" -}}
-      <details class="filter-dropdown">
+      <details class="filter-dropdown" name="listing-filter-dropdown">
         <summary class="filter-chip{{ if $yearAct }} is-active{{ end }}">
           <span>{{ cond $yearAct $fv "All years" }}</span>
           <i class="ph ph-caret-down" aria-hidden="true"></i>
@@ -105,7 +110,7 @@
         {{- if $authAct -}}
           {{- $authLabel = (partial "author.html" (dict "Params" (dict "author" $fv))).name -}}
         {{- end -}}
-      <details class="filter-dropdown">
+      <details class="filter-dropdown" name="listing-filter-dropdown">
         <summary class="filter-chip{{ if $authAct }} is-active{{ end }}">
           <span>{{ $authLabel }}</span>
           <i class="ph ph-caret-down" aria-hidden="true"></i>

@@ -15,19 +15,19 @@ This site is built with [Hugo](https://gohugo.io/) (`v0.126+` for Content Adapte
 
 ### 2. Content Adapters (`_content.gotmpl`)
 Built-in Hugo taxonomies are disabled (`disableKinds = ["taxonomy", "term"]`). Instead, Content Adapters scan the front matter of each section's published `.md` files (skipping `draft: true` unless `-D` is passed) to pre-render static filter pages:
-- `content/blog/_content.gotmpl` → `/blog/tag/<tag>/`, `/blog/author/<author>/`, `/blog/year/<year>/`
-- `content/events/_content.gotmpl` → `/events/upcoming/`, `/events/type/<type>/`, `/events/year/<year>/`
-- `content/projects/_content.gotmpl` → `/projects/tag/<tag>/`
+- `content/blog/_content.gotmpl` → `/blog/all/`, `/blog/tag/<tag>/`, `/blog/author/<author>/`, `/blog/year/<year>/`
+- `content/events/_content.gotmpl` → `/events/all/`, `/events/upcoming/`, `/events/type/<type>/`, `/events/year/<year>/`
+- `content/projects/_content.gotmpl` → `/projects/all/`, `/projects/tag/<tag>/`
 
-### 3. Zero-JS Filtering + Lightweight Search
-- **Filters**: The filter bar toggles via pure CSS (`#filter-toggle:checked` in `layouts/partials/listing-hero.html`) and native `<details>` dropdowns linking to the static pre-built filter pages. Note that while every tag and event type gets a static filter page, the quick-chip lists in `listing-hero.html` are curated lists (`Conference`, `Open Data Day`, `Workshop`, `Meetup` for events, and common `#Tags` for blogs/projects).
-- **Search**: Every listing page embeds pre-rendered card templates (`<template id="search-pool">`) and a query string index (`<script type="application/json" id="search-data">`) via `layouts/partials/search-scripts.html`. Typing in the search box triggers `assets/js/search.js` to filter matching cards in the active view, hide pagination/featured cards, and sync `?q=` in the URL.
+### 3. Zero-JS Core + Progressive Search
+- **Navigation & Filters**: Mobile navigation opens and closes via pure CSS (`#nav-toggle:checked` and `.nav-backdrop` in `layouts/partials/header.html`, with a tiny inline progressive handler to close on anchor clicks and `Escape`), and listing filters toggle via `#filter-toggle:checked` and exclusive `<details>` dropdowns linking to static pre-built filter pages. Note that while every tag and event type gets a static filter page, the quick-chip lists in `listing-hero.html` are curated lists (`Conference`, `Open Data Day`, `Workshop`, `Meetup` for events, and common `#Tags` for blogs/projects).
+- **Search & No-JS Fallback**: Every listing page embeds pre-rendered card templates (`<template id="search-pool">`) and a query string index (`<script type="application/json" id="search-data">`) via `layouts/partials/search-scripts.html`. Typing in the search box triggers `assets/js/search.js` as an optional progressive enhancement. When JavaScript is disabled, `<noscript><style>` in `layouts/partials/head.html` hides the search box, keeps filters expanded, and exposes unpaginated `View all` archive links (`/blog/all/`, `/events/all/`, `/projects/all/`) for native browser `Ctrl+F`/`Cmd+F` lookup.
 
 ### 4. Homepage "What’s Happening" Grid (`layouts/partials/latest-grid.html`)
 - **Featured Card (Left)**:
   1. If `content/_index.md` sets a manual override (`featured: "events/<id>"`, `"projects/<id>"`, or `"posts/<slug>"`), that item is shown (with optional `featured_label:`).
   2. When `featured: ""` in `content/_index.md`, it automatically picks the **newest dated item with `featured: true`** in its front matter (across posts, events, and projects with `updated:`), or falls back to the newest dated item overall.
-- **Announcements Feed (Right)**: Merges all **Blog posts**, all **Events**, and any **Projects with an `updated:` date** (enabled by `[frontmatter] date = ["date", "updated", ":default"]` in `hugo.toml`), sorts newest-first (`buildFuture = true` allows upcoming events), excludes the featured item and anything with `announce: false`, and renders up to 10 items (showing 6 by default/mobile, and automatically matching the featured card height on desktop via `assets/js/latest-grid.js`).
+- **Announcements Feed (Right)**: Merges all **Blog posts**, all **Events**, and any **Projects with an `updated:` date** (enabled by `[frontmatter] date = ["date", "updated", ":default"]` in `hugo.toml`), sorts newest-first (`buildFuture = true` allows upcoming events), excludes the featured item and anything with `announce: false`, and estimates desktop item count and spacing (`--ann-space`) at Hugo build time from the featured card's media dimensions and text length (showing 6 items on mobile via CSS).
 
 ### 5. Section Featuring, Event Splitting, Project Ordering, Assets & RSS
 - **Featuring via Front Matter (`featured: true`)**:
@@ -59,9 +59,7 @@ Built-in Hugo taxonomies are disabled (`disableKinds = ["taxonomy", "term"]`). I
 ├── assets/
 │   ├── css/style.css          # Unified stylesheet (minified & fingerprinted via Hugo Pipes)
 │   └── js/
-│       ├── latest-grid.js     # Homepage featured/announcements grid height sync
-│       ├── nav.js             # Mobile navigation drawer close & hash scroll helpers
-│       └── search.js          # Client-side search controller
+│       └── search.js          # Optional progressive client-side search controller
 └── static/
     ├── favicon.png            # Website favicon
     └── assets/                # SVG vectors and image assets
